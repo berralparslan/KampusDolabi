@@ -70,7 +70,11 @@
                 <version>0.0.8</version>
 
                 <configuration>
-                    <mainClass>com.kampusdolabi.App</mainClass>
+                     <mainClass>com.kampusdolabi/com.kampusdolabi.App</mainClass>
+
+                     <options>
+                       <option>--enable-native-access=javafx.graphics</option>
+                     </options>
                 </configuration>
             </plugin>
 
