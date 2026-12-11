@@ -181,6 +181,7 @@ CREATE TABLE IF NOT EXISTS kiralama_rezervasyonlari (
 
 ) ENGINE=InnoDB;
 
+
 CREATE TABLE IF NOT EXISTS kiralama_odemeleri (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
@@ -192,35 +193,6 @@ CREATE TABLE IF NOT EXISTS kiralama_odemeleri (
         'KIRALAMA_UCRETI',
         'DEPOZITO',
         'SURE_UZATMA'
-    ) NOT NULL,
-
-    olusturma_tarihi DATETIME NOT NULL
-        DEFAULT CURRENT_TIMESTAMP,
-
-    FOREIGN KEY (kiralama_islem_id)
-        REFERENCES kiralama_islemleri(id),
-
-    FOREIGN KEY (guvenceli_odeme_id)
-        REFERENCES guvenceli_odemeler(id),
-
-    UNIQUE (guvenceli_odeme_id),
-
-    INDEX idx_kiralama_odeme
-        (kiralama_islem_id, odeme_turu)
-
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS kiralama_odemeleri (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-
-    kiralama_islem_id BIGINT NOT NULL,
-
-    guvenceli_odeme_id BIGINT NOT NULL,
-
-    odeme_turu ENUM(
-        'KIRALAMA_UCRETI',
-        'DEPOZITO',
-        'UZATMA_UCRETI'
     ) NOT NULL,
 
     olusturma_tarihi DATETIME NOT NULL
