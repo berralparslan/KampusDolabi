@@ -10,37 +10,41 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+        @Bean
+        public SecurityFilterChain securityFilterChain(
+                        HttpSecurity http) throws Exception {
 
-        http.csrf(csrf -> csrf
-                .ignoringRequestMatchers(
-                        "/api/auth/kayit",
-                        "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula",
-                        "/api/auth/giris"));
+                http.csrf(csrf -> csrf
+                                .ignoringRequestMatchers(
+                                                "/api/auth/kayit",
+                                                "/api/auth/kod-gonder",
+                                                "/api/auth/email-dogrula",
+                                                "/api/auth/giris",
+                                                "/api/auth/sifremi-unuttum",
+                                                "/api/auth/sifre-sifirla"));
 
-        http.authorizeHttpRequests(auth -> auth
+                http.authorizeHttpRequests(auth -> auth
 
-                .dispatcherTypeMatchers(
-                        DispatcherType.ERROR)
-                .permitAll()
+                                .dispatcherTypeMatchers(
+                                                DispatcherType.ERROR)
+                                .permitAll()
 
-                .requestMatchers(
-                        HttpMethod.GET, "/api/test")
-                .permitAll()
+                                .requestMatchers(
+                                                HttpMethod.GET, "/api/test")
+                                .permitAll()
 
-                .requestMatchers(
-                        HttpMethod.POST,
-                        "/api/auth/kayit",
-                        "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula",
-                        "/api/auth/giris")
-                .permitAll()
+                                .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/api/auth/kayit",
+                                                "/api/auth/kod-gonder",
+                                                "/api/auth/email-dogrula",
+                                                "/api/auth/giris",
+                                                "/api/auth/sifremi-unuttum",
+                                                "/api/auth/sifre-sifirla")
+                                .permitAll()
 
-                .anyRequest().authenticated());
+                                .anyRequest().authenticated());
 
-        return http.build();
-    }
+                return http.build();
+        }
 }
