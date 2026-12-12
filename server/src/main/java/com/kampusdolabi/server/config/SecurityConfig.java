@@ -18,7 +18,8 @@ public class SecurityConfig {
                 .ignoringRequestMatchers(
                         "/api/auth/kayit",
                         "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula"));
+                        "/api/auth/email-dogrula",
+                        "/api/auth/giris"));
 
         http.authorizeHttpRequests(auth -> auth
 
@@ -34,7 +35,8 @@ public class SecurityConfig {
                         HttpMethod.POST,
                         "/api/auth/kayit",
                         "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula")
+                        "/api/auth/email-dogrula",
+                        "/api/auth/giris")
                 .permitAll()
 
                 .anyRequest().authenticated());
