@@ -30,7 +30,8 @@ public class SecurityConfig {
                                 .permitAll()
 
                                 .requestMatchers(
-                                                HttpMethod.GET, "/api/test")
+                                                HttpMethod.GET,
+                                                "/api/test")
                                 .permitAll()
 
                                 .requestMatchers(
@@ -41,6 +42,14 @@ public class SecurityConfig {
                                                 "/api/auth/giris",
                                                 "/api/auth/sifremi-unuttum",
                                                 "/api/auth/sifre-sifirla")
+                                .permitAll()
+
+                                .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/universiteler",
+                                                "/api/universiteler/*/fakulteler",
+                                                "/api/universiteler/*/kampusler",
+                                                "/api/fakulteler/*/bolumler")
                                 .permitAll()
 
                                 .anyRequest().authenticated());
