@@ -36,7 +36,13 @@ public class SecurityConfig {
                         "/api/auth/kod-gonder",
                         "/api/auth/email-dogrula")
                 .permitAll()
-
+.requestMatchers(
+    HttpMethod.GET,
+    "/api/universiteler",
+    "/api/universiteler/*/fakulteler",
+    "/api/universiteler/*/kampusler",
+    "/api/fakulteler/*/bolumler"
+).permitAll()
                 .anyRequest().authenticated());
 
         return http.build();
