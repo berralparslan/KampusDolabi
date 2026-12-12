@@ -14,24 +14,30 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
-        http
-                .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/auth/kayit"))
-                .authorizeHttpRequests(auth -> auth
+        http.csrf(csrf -> csrf
+                .ignoringRequestMatchers(
+                        "/api/auth/kayit",
+                        "/api/auth/kod-gonder",
+                        "/api/auth/email-dogrula"));
 
-                        .dispatcherTypeMatchers(
-                                DispatcherType.ERROR)
-                        .permitAll()
+        http.authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers(
-                                HttpMethod.GET, "/api/test")
-                        .permitAll()
+                .dispatcherTypeMatchers(
+                        DispatcherType.ERROR)
+                .permitAll()
 
-                        .requestMatchers(
-                                HttpMethod.POST, "/api/auth/kayit")
-                        .permitAll()
+                .requestMatchers(
+                        HttpMethod.GET, "/api/test")
+                .permitAll()
 
-                        .anyRequest().authenticated());
+                .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/auth/kayit",
+                        "/api/auth/kod-gonder",
+                        "/api/auth/email-dogrula")
+                .permitAll()
+
+                .anyRequest().authenticated());
 
         return http.build();
     }
