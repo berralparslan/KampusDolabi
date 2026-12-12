@@ -21,7 +21,9 @@ public class SecurityConfig {
                                                 "/api/auth/email-dogrula",
                                                 "/api/auth/giris",
                                                 "/api/auth/sifremi-unuttum",
-                                                "/api/auth/sifre-sifirla"));
+                                                "/api/auth/sifre-sifirla",
+                                                "/api/auth/sifre-sifirla",
+                                                "/api/auth/admin-otp-dogrula"));
 
                 http.authorizeHttpRequests(auth -> auth
 
@@ -41,7 +43,9 @@ public class SecurityConfig {
                                                 "/api/auth/email-dogrula",
                                                 "/api/auth/giris",
                                                 "/api/auth/sifremi-unuttum",
-                                                "/api/auth/sifre-sifirla")
+                                                "/api/auth/sifre-sifirla",
+                                                "/api/auth/sifre-sifirla",
+                                                "/api/auth/admin-otp-dogrula")
                                 .permitAll()
 
                                 .requestMatchers(

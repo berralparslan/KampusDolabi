@@ -24,9 +24,8 @@ public class OturumSecurityConfig {
             throws Exception {
 
         http.securityMatcher(
-            "/api/auth/oturum",
-            "/api/auth/cikis"
-        );
+                "/api/auth/oturum",
+                "/api/auth/cikis");
 
         http.csrf(AbstractHttpConfigurer::disable);
         http.formLogin(AbstractHttpConfigurer::disable);
@@ -35,43 +34,40 @@ public class OturumSecurityConfig {
         http.requestCache(AbstractHttpConfigurer::disable);
 
         http.sessionManagement(session -> session
-            .sessionCreationPolicy(
-                SessionCreationPolicy.STATELESS
-            )
-        );
+                .sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS));
 
         http.exceptionHandling(errors -> errors
 
-            .authenticationEntryPoint(
-                (request, response, exception) ->
-                    response.setStatus(401)
-            )
+                .authenticationEntryPoint(
+                        (request, response, exception) -> response.setStatus(401))
 
-            .accessDeniedHandler(
-                (request, response, exception) ->
-                    response.setStatus(403)
-            )
-        );
+                .accessDeniedHandler(
+                        (request, response, exception) -> response.setStatus(403)));
 
         http.authorizeHttpRequests(auth -> auth
 
-            .requestMatchers(
-                HttpMethod.GET,
-                "/api/auth/oturum"
-            ).hasAnyRole("STUDENT", "LIMITED_STUDENT")
+                .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/auth/oturum")
+                .hasAnyRole("STUDENT",
+                        "LIMITED_STUDENT",
+                        "ADMIN",
+                        "SUPER_ADMIN")
 
-            .requestMatchers(
-                HttpMethod.POST,
-                "/api/auth/cikis"
-            ).hasAnyRole("STUDENT", "LIMITED_STUDENT")
+                .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/auth/cikis")
+                .hasAnyRole("STUDENT",
+                        "LIMITED_STUDENT",
+                        "ADMIN",
+                        "SUPER_ADMIN")
 
-            .anyRequest().denyAll()
-        );
+                .anyRequest().denyAll());
 
         http.addFilterBefore(
-            new OturumAuthenticationFilter(oturumService),
-            AnonymousAuthenticationFilter.class
-        );
+                new OturumAuthenticationFilter(oturumService),
+                AnonymousAuthenticationFilter.class);
 
         return http.build();
     }

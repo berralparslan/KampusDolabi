@@ -42,13 +42,21 @@ public class OturumAuthenticationFilter
             String token = header.substring(7);
 
             OturumResponse oturum =
-                oturumService.oturumDogrula(token);
+                    oturumService.oturumDogrula(token);
 
             if (oturum != null) {
 
                 String yetki;
 
-                if (oturum.emailDogrulandi()
+                if ("SUPER_ADMIN".equals(oturum.rol())) {
+
+                    yetki = "ROLE_SUPER_ADMIN";
+
+                } else if ("ADMIN".equals(oturum.rol())) {
+
+                    yetki = "ROLE_ADMIN";
+
+                } else if (oturum.emailDogrulandi()
                         && "AKTIF".equals(
                             oturum.hesapDurumu())) {
 
