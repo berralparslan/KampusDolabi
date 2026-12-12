@@ -1,5 +1,6 @@
 package com.kampusdolabi.server.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -13,8 +14,29 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
+        http.csrf(csrf -> csrf
+                .ignoringRequestMatchers(
+                        "/api/auth/kayit",
+                        "/api/auth/kod-gonder",
+                        "/api/auth/email-dogrula"));
+
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/api/test").permitAll()
+
+                .dispatcherTypeMatchers(
+                        DispatcherType.ERROR)
+                .permitAll()
+
+                .requestMatchers(
+                        HttpMethod.GET, "/api/test")
+                .permitAll()
+
+                .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/auth/kayit",
+                        "/api/auth/kod-gonder",
+                        "/api/auth/email-dogrula")
+                .permitAll()
+
                 .anyRequest().authenticated());
 
         return http.build();
