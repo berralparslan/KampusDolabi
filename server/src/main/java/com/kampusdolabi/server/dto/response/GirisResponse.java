@@ -7,5 +7,28 @@ public record GirisResponse(
     String rol,
     boolean emailDogrulandi,
     String hesapDurumu,
-    String mesaj
-) {}
+    String mesaj,
+    String token
+) {
+
+    public GirisResponse(
+            boolean basarili,
+            Integer kullaniciId,
+            String kullaniciAdi,
+            String rol,
+            boolean emailDogrulandi,
+            String hesapDurumu,
+            String mesaj) {
+
+        this(
+            basarili,
+            kullaniciId,
+            kullaniciAdi,
+            rol,
+            emailDogrulandi,
+            hesapDurumu,
+            mesaj,
+            null
+        );
+    }
+}
