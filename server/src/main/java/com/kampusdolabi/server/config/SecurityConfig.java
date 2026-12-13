@@ -227,6 +227,17 @@ public class SecurityConfig {
                 "/api/kiralama/islemler/*/ode", "/api/kiralama/islemler/*/iptal",
                 "/api/kiralama/islemler/*/*/kod", "/api/kiralama/islemler/*/*/onay"
             ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.GET,
+                "/api/sohbetler", "/api/sohbetler/*/mesajlar",
+                "/api/bildirimler", "/api/bildirimler/okunmamis"
+            ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST,
+                "/api/sohbetler", "/api/sohbetler/*/mesajlar", "/api/sohbetler/*/oku",
+                "/api/bildirimler/*/oku", "/api/bildirimler/tumunu-oku"
+            ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.PUT,
+                "/api/sohbetler/*/sessiz", "/api/bildirimler/tercihler/mesaj"
+            ).hasRole("STUDENT")
             .anyRequest().denyAll()
         );
 
