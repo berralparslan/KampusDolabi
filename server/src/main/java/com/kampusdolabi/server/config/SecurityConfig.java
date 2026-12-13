@@ -124,6 +124,48 @@ public class SecurityConfig {
                 "SUPER_ADMIN"
             )
 
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/kullanicilar",
+                "/api/admin/kullanicilar/*"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_GORUNTULE"
+            )
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/kullanicilar/*/yaptirimlar"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_GORUNTULE"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/kullanicilar/*/yaptirimlar",
+                "/api/admin/kullanicilar/*/yaptirimlar/*/kaldir"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_KISITLA"
+            )
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/onay-talepleri"
+            ).hasAnyRole(
+                "ADMIN", "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/onay-talepleri"
+            ).hasAnyRole(
+                "ADMIN", "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/onay-talepleri/*/karar"
+            ).hasRole("SUPER_ADMIN")
+
             .anyRequest().denyAll()
         );
 
