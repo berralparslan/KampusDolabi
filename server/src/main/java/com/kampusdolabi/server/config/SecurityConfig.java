@@ -241,6 +241,24 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.PUT, "/api/ilanlar/*").hasRole("STUDENT")
             .requestMatchers(HttpMethod.PATCH, "/api/ilanlar/*/durum").hasRole("STUDENT")
             .requestMatchers(HttpMethod.DELETE, "/api/ilanlar/*/favori", "/api/ilanlar/*/yorumlar/*", "/api/ilanlar/*/fotograflar/*").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.GET,
+                "/api/sohbetler", "/api/sohbetler/*/mesajlar",
+                "/api/bildirimler", "/api/bildirimler/okunmamis"
+            ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST,
+                "/api/sohbetler", "/api/sohbetler/*/mesajlar", "/api/sohbetler/*/oku",
+                "/api/bildirimler/*/oku", "/api/bildirimler/tumunu-oku"
+            ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.PUT,
+                "/api/sohbetler/*/sessiz", "/api/bildirimler/tercihler/mesaj"
+            ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.GET, "/api/sikayetler").hasAnyRole("STUDENT", "RESTRICTED_STUDENT")
+            .requestMatchers(HttpMethod.POST, "/api/sikayetler").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST, "/api/sikayetler/*/itiraz").hasAnyRole("STUDENT", "RESTRICTED_STUDENT")
+            .requestMatchers(HttpMethod.GET, "/api/admin/sikayetler").hasAuthority("ADMIN_PERMISSION_SIKAYET_YONET")
+            .requestMatchers(HttpMethod.POST, "/api/admin/sikayetler/*/incele", "/api/admin/sikayetler/*/karar").hasAuthority("ADMIN_PERMISSION_SIKAYET_YONET")
+            .requestMatchers(HttpMethod.GET, "/api/admin/itirazlar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
+            .requestMatchers(HttpMethod.POST, "/api/admin/itirazlar/*/karar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
             .anyRequest().denyAll()
         );
 
