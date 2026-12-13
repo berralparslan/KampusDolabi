@@ -1,0 +1,16 @@
+.melike-root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-background-color: #f5f1ea; }
+.melike-root .scroll-pane, .melike-root .scroll-pane > .viewport { -fx-background-color: #f5f1ea; }
+.melike-root .label { -fx-text-fill: #493e38; }
+.melike-root .m-nav { -fx-background-color: #e3d9d0; -fx-padding: 26 16; }
+.melike-root .m-nav .button { -fx-max-width: infinity; -fx-alignment: center-left; }
+.melike-root .m-brand { -fx-font-size: 23px; -fx-font-weight: bold; -fx-padding: 0 0 16 0; }
+.melike-root .m-heading { -fx-font-size: 30px; -fx-font-weight: bold; }
+.melike-root .m-section { -fx-font-size: 17px; -fx-font-weight: bold; }
+.melike-root .m-muted { -fx-text-fill: #77665d; -fx-font-size: 14px; }
+.melike-root .m-price { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #64534a; }
+.melike-root .button { -fx-background-color: #806c60; -fx-text-fill: white; -fx-padding: 10 14; -fx-background-radius: 7; -fx-cursor: hand; }
+.melike-root .button:hover { -fx-background-color: #64534a; }
+.melike-root .text-field, .melike-root .combo-box, .melike-root .password-field { -fx-background-color: white; -fx-border-color: #d7c8bc; -fx-background-radius: 7; -fx-border-radius: 7; -fx-padding: 8; }
+.melike-root .m-card { -fx-padding: 12; -fx-background-color: white; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #ded3c8; }
+.melike-root .m-photo { -fx-background-color: #eee5db; -fx-background-radius: 8; }
+.melike-root .m-status { -fx-padding: 9 18; -fx-background-color: #eee5db; }
