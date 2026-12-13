@@ -220,6 +220,13 @@ public class SecurityConfig {
                 "/api/satis/siparisler/*/iptal"
             ).hasRole("STUDENT")
 
+            .requestMatchers(HttpMethod.GET, "/api/kiralama/talepler").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST,
+                "/api/kiralama/ilanlar/*/talep",
+                "/api/kiralama/talepler/*/kabul", "/api/kiralama/talepler/*/reddet",
+                "/api/kiralama/islemler/*/ode", "/api/kiralama/islemler/*/iptal",
+                "/api/kiralama/islemler/*/*/kod", "/api/kiralama/islemler/*/*/onay"
+            ).hasRole("STUDENT")
             .anyRequest().denyAll()
         );
 
