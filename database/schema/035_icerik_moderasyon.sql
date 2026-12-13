@@ -1,0 +1,13 @@
+USE kampus_dolabi;
+
+ALTER TABLE ilanlar
+ADD COLUMN admin_gizlendi BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE reels
+ADD COLUMN admin_gizlendi BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE ilan_yorumlari
+ADD COLUMN admin_gizlendi BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE reels_yorumlari
+ADD COLUMN admin_gizlendi BOOLEAN NOT NULL DEFAULT FALSE;

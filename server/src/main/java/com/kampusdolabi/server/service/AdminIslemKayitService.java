@@ -87,4 +87,44 @@ public class AdminIslemKayitService {
             gerekce
         );
     }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void icerikIslemiKaydet(
+            int adminId,
+            String icerikTuru,
+            int icerikId,
+            boolean oncekiGizlilik,
+            boolean sonrakiGizlilik,
+            String gerekce) {
+
+        jdbcTemplate.update(
+            """
+            INSERT INTO admin_islem_kayitlari
+            (
+                admin_id,
+                islem_turu,
+                hedef_turu,
+                hedef_id,
+                onceki_deger,
+                sonraki_deger,
+                aciklama
+            )
+            VALUES (
+                ?, ?, ?, ?,
+                JSON_OBJECT('adminGizlendi', ?),
+                JSON_OBJECT('adminGizlendi', ?),
+                ?
+            )
+            """,
+            adminId,
+            sonrakiGizlilik
+                ? "ICERIK_GIZLEME"
+                : "ICERIK_GERI_YUKLEME",
+            icerikTuru,
+            icerikId,
+            oncekiGizlilik,
+            sonrakiGizlilik,
+            gerekce
+        );
+    }
 }
