@@ -192,6 +192,21 @@ public class SecurityConfig {
                 "/api/profilim/fotograf"
             ).hasRole("STUDENT")
 
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/icerikler/*",
+                "/api/admin/icerikler/*/*"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_ICERIK_YONET"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/icerikler/*/*/moderasyon"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_ICERIK_YONET"
+            )
+
             .anyRequest().denyAll()
         );
 
