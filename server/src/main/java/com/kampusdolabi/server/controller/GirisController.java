@@ -24,8 +24,10 @@ public class GirisController {
     public ResponseEntity<GirisResponse> giris(
             @Valid @RequestBody GirisRequest request) {
 
-        GirisResponse sonuc =
-                girisService.girisYap(request);
+        GirisResponse sonuc = girisService.girisYap(request);
+        if (sonuc.otpGerekli()) {
+            return ResponseEntity.accepted().body(sonuc);
+        }
 
         if (!sonuc.basarili()) {
             return ResponseEntity

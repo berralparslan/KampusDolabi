@@ -1,51 +1,139 @@
 package com.kampusdolabi.server.config;
 
+import com.kampusdolabi.server.security.OturumAuthenticationFilter;
+import com.kampusdolabi.server.service.OturumService;
+import com.kampusdolabi.server.service.AdminYetkiService;
+
 import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+    public UserDetailsService userDetailsService() {
 
-        http.csrf(csrf -> csrf
-                .ignoringRequestMatchers(
-                        "/api/auth/kayit",
-                        "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula",
-                        "/api/auth/giris"));
+        return username -> {
+            throw new UsernameNotFoundException(
+                "Varsayilan kimlik dogrulama devre disidir."
+            );
+        };
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            OturumService oturumService,
+            AdminYetkiService adminYetkiService)
+            throws Exception {
+
+        http.csrf(AbstractHttpConfigurer::disable);
+        http.formLogin(AbstractHttpConfigurer::disable);
+        http.httpBasic(AbstractHttpConfigurer::disable);
+        http.logout(AbstractHttpConfigurer::disable);
+        http.requestCache(AbstractHttpConfigurer::disable);
+
+        http.sessionManagement(session -> session
+            .sessionCreationPolicy(
+                SessionCreationPolicy.STATELESS
+            )
+        );
+
+        http.exceptionHandling(errors -> errors
+
+            .authenticationEntryPoint(
+                (request, response, exception) ->
+                    response.setStatus(401)
+            )
+
+            .accessDeniedHandler(
+                (request, response, exception) ->
+                    response.setStatus(403)
+            )
+        );
 
         http.authorizeHttpRequests(auth -> auth
 
-                .dispatcherTypeMatchers(
-                        DispatcherType.ERROR)
-                .permitAll()
+            .dispatcherTypeMatchers(
+                DispatcherType.ERROR
+            ).permitAll()
 
-                .requestMatchers(
-                        HttpMethod.GET, "/api/test")
-                .permitAll()
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/test"
+            ).permitAll()
 
-                .requestMatchers(
-                        HttpMethod.POST,
-                        "/api/auth/kayit",
-                        "/api/auth/kod-gonder",
-                        "/api/auth/email-dogrula",
-                        "/api/auth/giris")
-                .permitAll()
-.requestMatchers(
-    HttpMethod.GET,
-    "/api/universiteler",
-    "/api/universiteler/*/fakulteler",
-    "/api/universiteler/*/kampusler",
-    "/api/fakulteler/*/bolumler"
-).permitAll()
-                .anyRequest().authenticated());
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/auth/kayit",
+                "/api/auth/kod-gonder",
+                "/api/auth/email-dogrula",
+                "/api/auth/giris",
+                "/api/auth/sifremi-unuttum",
+                "/api/auth/sifre-sifirla",
+                "/api/auth/admin-otp-dogrula"
+            ).permitAll()
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/universiteler",
+                "/api/universiteler/*/fakulteler",
+                "/api/universiteler/*/kampusler",
+                "/api/fakulteler/*/bolumler"
+            ).permitAll()
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/auth/oturum"
+            ).hasAnyRole(
+                "STUDENT",
+                "UNVERIFIED_STUDENT",
+                "RESTRICTED_STUDENT",
+                "ADMIN",
+                "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/auth/cikis"
+            ).hasAnyRole(
+                "STUDENT",
+                "UNVERIFIED_STUDENT",
+                "RESTRICTED_STUDENT",
+                "ADMIN",
+                "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/yetkilerim"
+            ).hasAnyRole(
+                "ADMIN",
+                "SUPER_ADMIN"
+            )
+
+            .anyRequest().denyAll()
+        );
+
+        http.addFilterBefore(
+            new OturumAuthenticationFilter(
+                oturumService,
+                adminYetkiService
+            ),
+            AnonymousAuthenticationFilter.class
+        );
 
         return http.build();
     }

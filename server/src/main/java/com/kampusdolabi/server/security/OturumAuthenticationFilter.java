@@ -1,6 +1,7 @@
 package com.kampusdolabi.server.security;
 
 import com.kampusdolabi.server.service.OturumService;
+import com.kampusdolabi.server.service.AdminYetkiService;
 import com.kampusdolabi.server.dto.response.OturumResponse;
 
 import jakarta.servlet.FilterChain;
@@ -14,17 +15,21 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class OturumAuthenticationFilter
         extends OncePerRequestFilter {
 
     private final OturumService oturumService;
+    private final AdminYetkiService adminYetkiService;
 
     public OturumAuthenticationFilter(
-            OturumService oturumService) {
+            OturumService oturumService,
+            AdminYetkiService adminYetkiService) {
 
         this.oturumService = oturumService;
+        this.adminYetkiService = adminYetkiService;
     }
 
     @Override
@@ -36,44 +41,103 @@ public class OturumAuthenticationFilter
 
         String header = request.getHeader("Authorization");
 
-        if (header != null
-                && header.startsWith("Bearer ")) {
+        if (header != null && header.startsWith("Bearer ")) {
 
             String token = header.substring(7);
 
             OturumResponse oturum =
-                oturumService.oturumDogrula(token);
+                    oturumService.oturumDogrula(token);
 
             if (oturum != null) {
 
-                String yetki;
+                List<SimpleGrantedAuthority> yetkiler =
+                        new ArrayList<>();
 
-                if (oturum.emailDogrulandi()
-                        && "AKTIF".equals(
-                            oturum.hesapDurumu())) {
+                if ("ADMIN".equals(oturum.rol())
+                        || "SUPER_ADMIN".equals(oturum.rol())) {
 
-                    yetki = "ROLE_STUDENT";
-
-                } else {
-
-                    yetki = "ROLE_LIMITED_STUDENT";
-                }
-
-                var authentication =
-                    new UsernamePasswordAuthenticationToken(
-                        oturum,
-                        null,
-                        List.of(
-                            new SimpleGrantedAuthority(yetki)
+                    yetkiler.add(
+                        new SimpleGrantedAuthority(
+                            "ROLE_" + oturum.rol()
                         )
                     );
 
-                var context =
-                    SecurityContextHolder.createEmptyContext();
+                    var adminYetkileri =
+                        adminYetkiService.yetkileriGetir(
+                            oturum.kullaniciId(),
+                            oturum.rol()
+                        );
 
-                context.setAuthentication(authentication);
+                    for (Integer yetkiId : adminYetkileri) {
 
-                SecurityContextHolder.setContext(context);
+                        yetkiler.add(
+                            new SimpleGrantedAuthority(
+                                "ADMIN_PERMISSION_" + yetkiId
+                            )
+                        );
+                    }
+
+                var yetkiKodlari =
+                        adminYetkiService.yetkiKodlariniGetir(
+                            oturum.kullaniciId(),
+                            oturum.rol()
+                        );
+
+                    for (String yetkiKodu : yetkiKodlari) {
+
+                        yetkiler.add(
+                            new SimpleGrantedAuthority(
+                                "ADMIN_PERMISSION_" + yetkiKodu
+                            )
+                        );
+                    }
+
+                } else if ("STUDENT".equals(oturum.rol())) {
+
+                    if (!oturum.emailDogrulandi()) {
+
+                        yetkiler.add(
+                            new SimpleGrantedAuthority(
+                                "ROLE_UNVERIFIED_STUDENT"
+                            )
+                        );
+
+                    } else if ("KISITLI".equals(
+                            oturum.hesapDurumu())) {
+
+                        yetkiler.add(
+                            new SimpleGrantedAuthority(
+                                "ROLE_RESTRICTED_STUDENT"
+                            )
+                        );
+
+                    } else if ("AKTIF".equals(
+                            oturum.hesapDurumu())) {
+
+                        yetkiler.add(
+                            new SimpleGrantedAuthority(
+                                "ROLE_STUDENT"
+                            )
+                        );
+                    }
+                }
+
+                if (!yetkiler.isEmpty()) {
+
+                    var authentication =
+                        new UsernamePasswordAuthenticationToken(
+                            oturum,
+                            null,
+                            yetkiler
+                        );
+
+                    var context =
+                        SecurityContextHolder.createEmptyContext();
+
+                    context.setAuthentication(authentication);
+
+                    SecurityContextHolder.setContext(context);
+                }
             }
         }
 
