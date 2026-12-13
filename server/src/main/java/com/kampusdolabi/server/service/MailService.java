@@ -54,4 +54,25 @@ public class MailService {
 
         mailSender.send(mesaj);
     }
+
+    public void adminGirisKoduGonder(
+                        String email, String kod) {
+
+                SimpleMailMessage mesaj = new SimpleMailMessage();
+
+                mesaj.setFrom(gonderen);
+                mesaj.setTo(email);
+
+                mesaj.setSubject(
+                                "Kampus Dolabi - Yonetici Giris Dogrulamasi");
+
+                mesaj.setText(
+                                "Yonetici giris kodunuz: " + kod
+                                                + "\nKodunuz 5 dakika gecerlidir."
+                                                + "\nBu kodu kimseyle paylasmayiniz."
+                                                + "\nBu girisi siz yapmadiysaniz hesabinizin"
+                                                + " guvenligini kontrol ediniz.");
+
+                mailSender.send(mesaj);
+        }
 }
