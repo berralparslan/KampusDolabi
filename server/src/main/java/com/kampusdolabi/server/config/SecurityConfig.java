@@ -126,8 +126,51 @@ public class SecurityConfig {
 
             .requestMatchers(
                 HttpMethod.GET,
+                "/api/admin/kullanicilar",
+                "/api/admin/kullanicilar/*"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_GORUNTULE"
+            )
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/kullanicilar/*/yaptirimlar"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_GORUNTULE"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/kullanicilar/*/yaptirimlar",
+                "/api/admin/kullanicilar/*/yaptirimlar/*/kaldir"
+            ).hasAuthority(
+                "ADMIN_PERMISSION_KULLANICI_KISITLA"
+            )
+
+            .requestMatchers(
+                HttpMethod.GET,
+                "/api/admin/onay-talepleri"
+            ).hasAnyRole(
+                "ADMIN", "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/onay-talepleri"
+            ).hasAnyRole(
+                "ADMIN", "SUPER_ADMIN"
+            )
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/admin/onay-talepleri/*/karar"
+            ).hasRole("SUPER_ADMIN")
+
+            .requestMatchers(
+                HttpMethod.GET,
                 "/api/profilim",
-                "/api/profiller/*"
+                "/api/profiller/*",
+                "/api/profiller/*/fotograf"
             ).hasAnyRole(
                 "STUDENT",
                 "UNVERIFIED_STUDENT",
@@ -138,15 +181,6 @@ public class SecurityConfig {
                 HttpMethod.PUT,
                 "/api/profilim"
             ).hasRole("STUDENT")
-
-            .requestMatchers(
-                HttpMethod.GET,
-                "/api/profiller/*/fotograf"
-            ).hasAnyRole(
-                "STUDENT",
-                "UNVERIFIED_STUDENT",
-                "RESTRICTED_STUDENT"
-            )
 
             .requestMatchers(
                 HttpMethod.POST,
