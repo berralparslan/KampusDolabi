@@ -1,0 +1,18 @@
+.root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-background-color: #f5f1ea; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: #f5f1ea; }
+.label { -fx-text-fill: #493e38; }
+.sidebar { -fx-background-color: #e3d9d0; -fx-padding: 22 14 16 14; }
+.sidebar .button { -fx-max-width: infinity; -fx-alignment: center-left; }
+.brand { -fx-font-size: 16px; -fx-font-weight: bold; }
+.page-title { -fx-font-size: 29px; -fx-font-weight: bold; }
+.subtitle { -fx-text-fill: #77665d; -fx-font-size: 14px; }
+.button { -fx-background-color: #806c60; -fx-text-fill: white; -fx-padding: 9 13; -fx-background-radius: 7; -fx-cursor: hand; }
+.button:hover { -fx-background-color: #64534a; }
+.text-field, .password-field, .combo-box, .date-picker { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #d7c8bc; -fx-background-color: white; }
+.auth-card { -fx-padding: 24; -fx-background-color: white; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #ded3c8; }
+.auth-card .button { -fx-max-width: infinity; }
+.balance { -fx-font-size: 17px; -fx-font-weight: bold; -fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; }
+.table-view { -fx-background-color: white; -fx-border-color: #ded3c8; -fx-background-radius: 7; }
+.table-view .column-header-background { -fx-background-color: #e3d9d0; }
+.table-row-cell:selected { -fx-background-color: #b29d90; }
+.status { -fx-padding: 9 18; -fx-background-color: #eee5db; -fx-max-width: infinity; }
