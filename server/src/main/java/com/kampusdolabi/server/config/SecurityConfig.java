@@ -259,6 +259,9 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.POST, "/api/admin/sikayetler/*/incele", "/api/admin/sikayetler/*/karar").hasAuthority("ADMIN_PERMISSION_SIKAYET_YONET")
             .requestMatchers(HttpMethod.GET, "/api/admin/itirazlar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
             .requestMatchers(HttpMethod.POST, "/api/admin/itirazlar/*/karar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
+            .requestMatchers(HttpMethod.GET, "/api/takas/teklifler", "/api/reels", "/api/kesfet", "/api/favorilerim/reels", "/api/reels/*/video", "/api/reels/*/yorumlar").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST, "/api/takas/teklifler", "/api/takas/teklifler/*/kabul", "/api/takas/teklifler/*/reddet", "/api/takas/teklifler/*/iptal", "/api/takas/islemler/*/onay", "/api/reels", "/api/reels/*/favori", "/api/reels/*/yorumlar", "/api/reels/*/goruntule").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.DELETE, "/api/reels/*", "/api/reels/*/favori", "/api/reels/*/yorumlar/*").hasRole("STUDENT")
             .anyRequest().denyAll()
         );
 
