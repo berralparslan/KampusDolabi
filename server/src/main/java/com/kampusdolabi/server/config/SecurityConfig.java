@@ -168,6 +168,32 @@ public class SecurityConfig {
 
             .requestMatchers(
                 HttpMethod.GET,
+                "/api/profilim",
+                "/api/profiller/*",
+                "/api/profiller/*/fotograf"
+            ).hasAnyRole(
+                "STUDENT",
+                "UNVERIFIED_STUDENT",
+                "RESTRICTED_STUDENT"
+            )
+
+            .requestMatchers(
+                HttpMethod.PUT,
+                "/api/profilim"
+            ).hasRole("STUDENT")
+
+            .requestMatchers(
+                HttpMethod.POST,
+                "/api/profilim/fotograf"
+            ).hasRole("STUDENT")
+
+            .requestMatchers(
+                HttpMethod.DELETE,
+                "/api/profilim/fotograf"
+            ).hasRole("STUDENT")
+
+            .requestMatchers(
+                HttpMethod.GET,
                 "/api/admin/icerikler/*",
                 "/api/admin/icerikler/*/*"
             ).hasAuthority(
