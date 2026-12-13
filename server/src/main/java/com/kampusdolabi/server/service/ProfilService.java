@@ -46,9 +46,16 @@ public class ProfilService {
         );
     }
 
-    @Transactional(readOnly = true)
-    public ProfilResponse profilGetir(
-            Integer kullaniciId) {
+@Transactional(readOnly = true)
+public ProfilResponse profilGetir(
+        Integer kullaniciId) {
+
+    return profilGetir(kullaniciId, false);
+}
+
+private ProfilResponse profilGetir(
+        Integer kullaniciId,
+        boolean kendiProfili) {
 
         var rozetler = rozetleriGetir(kullaniciId);
 
@@ -64,7 +71,7 @@ public class ProfilService {
             JOIN kullanici_guven_puanlari g
                 ON g.kullanici_id = k.id
             WHERE k.id = ?
-              AND k.email_dogrulandi = TRUE
+              AND (k.email_dogrulandi = TRUE OR ? = TRUE)
               AND k.hesap_durumu IN ('AKTIF','KISITLI')
             """,
             (rs, rowNum) -> new ProfilResponse(
@@ -75,7 +82,8 @@ public class ProfilService {
                 rs.getInt("guven_puani"),
                 rozetler
             ),
-            kullaniciId
+             kullaniciId,
+            kendiProfili
         );
 
         if (profiller.isEmpty()) {
@@ -92,7 +100,7 @@ public class ProfilService {
     public KendiProfilResponse kendiProfiliniGetir(
             Integer kullaniciId) {
 
-        ProfilResponse profil = profilGetir(kullaniciId);
+      ProfilResponse profil = profilGetir(kullaniciId, true);
 
         var bilgiler = jdbcTemplate.query(
             """
@@ -189,5 +197,42 @@ public class ProfilService {
         );
 
         return kendiProfiliniGetir(kullaniciId);
+    }
+
+    @Transactional(readOnly = true)
+    public ProfilResponse profilGetir(
+            Integer goruntuleyenId,
+            Integer hedefId) {
+
+        if (!goruntuleyenId.equals(hedefId)) {
+
+            Integer engelSayisi =
+                jdbcTemplate.queryForObject(
+                    """
+                    SELECT COUNT(*)
+                    FROM kullanici_engelleri
+                    WHERE
+                        (engelleyen_id = ?
+                         AND engellenen_id = ?)
+                    OR
+                        (engelleyen_id = ?
+                         AND engellenen_id = ?)
+                    """,
+                    Integer.class,
+                    goruntuleyenId,
+                    hedefId,
+                    hedefId,
+                    goruntuleyenId
+                );
+
+            if (engelSayisi != null && engelSayisi > 0) {
+                throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Profil bulunamadi."
+                );
+            }
+        }
+
+        return profilGetir(hedefId);
     }
 }

@@ -148,4 +148,76 @@ class ProfilServiceTests {
 
         assertEquals(403, hata.getStatusCode().value());
     }
+
+    @Test
+    void karsilikliEngellemeTesti() {
+
+        Integer id1 = testKullaniciId();
+
+        Integer id2 = jdbcTemplate.queryForObject(
+            """
+            SELECT id FROM kullanicilar
+            WHERE kullanici_adi = 'melike_test02'
+            """,
+            Integer.class
+        );
+
+        jdbcTemplate.update(
+            """
+            UPDATE kullanicilar
+            SET email_dogrulandi = TRUE,
+                hesap_durumu = 'AKTIF'
+            WHERE id = ?
+            """,
+            id2
+        );
+
+        jdbcTemplate.update(
+            """
+            INSERT INTO kullanici_engelleri
+                (engelleyen_id, engellenen_id)
+            VALUES (?, ?)
+            """,
+            id1, id2
+        );
+
+        assertEquals(404, assertThrows(
+            ResponseStatusException.class,
+            () -> profilService.profilGetir(id1, id2)
+        ).getStatusCode().value());
+
+        assertEquals(404, assertThrows(
+            ResponseStatusException.class,
+            () -> profilService.profilGetir(id2, id1)
+        ).getStatusCode().value());
+
+        assertNotNull(
+            profilService.kendiProfiliniGetir(id1)
+        );
+
+        assertNotNull(
+            profilService.kendiProfiliniGetir(id2)
+        );
+    }
+
+    @Test
+    void dogrulanmamisKendiProfilTesti() {
+
+        Integer id = testKullaniciId();
+
+        jdbcTemplate.update(
+            """
+            UPDATE kullanicilar
+            SET email_dogrulandi = FALSE
+            WHERE id = ?
+            """,
+            id
+        );
+
+        var profil =
+            profilService.kendiProfiliniGetir(id);
+
+        assertNotNull(profil);
+        assertFalse(profil.emailDogrulandi());
+    }
 }
