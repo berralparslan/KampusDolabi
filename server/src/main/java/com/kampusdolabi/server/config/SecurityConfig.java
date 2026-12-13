@@ -238,6 +238,13 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.PUT,
                 "/api/sohbetler/*/sessiz", "/api/bildirimler/tercihler/mesaj"
             ).hasRole("STUDENT")
+            .requestMatchers(HttpMethod.GET, "/api/sikayetler").hasAnyRole("STUDENT", "RESTRICTED_STUDENT")
+            .requestMatchers(HttpMethod.POST, "/api/sikayetler").hasRole("STUDENT")
+            .requestMatchers(HttpMethod.POST, "/api/sikayetler/*/itiraz").hasAnyRole("STUDENT", "RESTRICTED_STUDENT")
+            .requestMatchers(HttpMethod.GET, "/api/admin/sikayetler").hasAuthority("ADMIN_PERMISSION_SIKAYET_YONET")
+            .requestMatchers(HttpMethod.POST, "/api/admin/sikayetler/*/incele", "/api/admin/sikayetler/*/karar").hasAuthority("ADMIN_PERMISSION_SIKAYET_YONET")
+            .requestMatchers(HttpMethod.GET, "/api/admin/itirazlar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
+            .requestMatchers(HttpMethod.POST, "/api/admin/itirazlar/*/karar").hasAuthority("ADMIN_PERMISSION_ITIRAZ_YONET")
             .anyRequest().denyAll()
         );
 
