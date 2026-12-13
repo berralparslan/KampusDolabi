@@ -207,6 +207,19 @@ public class SecurityConfig {
                 "ADMIN_PERMISSION_ICERIK_YONET"
             )
 
+            .requestMatchers(HttpMethod.GET,
+                "/api/cuzdan", "/api/cuzdan/hareketler",
+                "/api/satis/siparisler"
+            ).hasRole("STUDENT")
+
+            .requestMatchers(HttpMethod.POST,
+                "/api/cuzdan/yukle",
+                "/api/satis/ilanlar/*/satin-al",
+                "/api/satis/siparisler/*/teslim-et",
+                "/api/satis/siparisler/*/onayla",
+                "/api/satis/siparisler/*/iptal"
+            ).hasRole("STUDENT")
+
             .anyRequest().denyAll()
         );
 
