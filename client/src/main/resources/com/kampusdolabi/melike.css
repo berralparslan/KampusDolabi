@@ -14,3 +14,27 @@
 .melike-root .m-card { -fx-padding: 12; -fx-background-color: white; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #ded3c8; }
 .melike-root .m-photo { -fx-background-color: #eee5db; -fx-background-radius: 8; }
 .melike-root .m-status { -fx-padding: 9 18; -fx-background-color: #eee5db; }
+
+/* Final shared visual language: original lületaşı / vizon palette. */
+.button { -fx-background-insets: 0; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 10 15; }
+.button:focused { -fx-border-color: #b29d90; -fx-border-radius: 9; }
+.button:disabled { -fx-opacity: 0.45; }
+.text-field, .password-field, .combo-box, .date-picker, .text-area { -fx-border-color: #d7c8bc; -fx-border-radius: 9; -fx-background-radius: 9; -fx-background-color: white; -fx-padding: 8; }
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused { -fx-border-color: #806c60; }
+.text-area .content { -fx-background-color: white; }
+.scroll-pane { -fx-border-color: transparent; -fx-padding: 0; }
+.scroll-bar:vertical .thumb { -fx-background-color: #b29d90; -fx-background-radius: 8; }
+
+.melike-root .m-nav { -fx-padding: 24 15 18 15; -fx-border-color: transparent #d7c8bc transparent transparent; }
+.melike-root .m-brand { -fx-font-size: 21px; -fx-padding: 0 0 4 0; }
+.melike-root .m-user { -fx-background-color: #f5f1ea; -fx-background-radius: 8; -fx-padding: 9 10; -fx-text-fill: #493e38; }
+.melike-root .m-nav-heading { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #77665d; -fx-padding: 10 0 2 5; }
+.melike-root .m-nav .button { -fx-background-color: transparent; -fx-text-fill: #493e38; -fx-padding: 9 12; -fx-font-weight: normal; }
+.melike-root .m-nav .button:hover, .melike-root .m-nav .button:focused { -fx-background-color: #806c60; -fx-text-fill: white; }
+.melike-root .m-heading { -fx-font-size: 30px; }
+.melike-root .m-card { -fx-padding: 15; -fx-background-radius: 14; -fx-border-radius: 14; }
+.melike-root .m-hero { -fx-background-color: #e3d9d0; -fx-background-radius: 15; -fx-padding: 24; }
+.melike-root .m-hero .m-section { -fx-font-size: 22px; }
+.melike-root .m-empty { -fx-background-color: #ffffff; -fx-background-radius: 14; -fx-border-color: #ded3c8; -fx-border-radius: 14; -fx-padding: 24; }
+.melike-root .m-price { -fx-font-size: 18px; }
+.melike-root .m-status { -fx-font-size: 12px; }

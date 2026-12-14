@@ -40,8 +40,8 @@ public final class MelikeEkran {
     public MelikeEkran(){
         root.getStyleClass().add("melike-root");
         var css=MelikeEkran.class.getResource("melike.css"); if(css!=null)root.getStylesheets().add(css.toExternalForm());
-        body.setPadding(new Insets(25));
-        ScrollPane scroll=new ScrollPane(body);scroll.setFitToWidth(true);root.setCenter(scroll);
+        body.setPadding(new Insets(28,30,28,30));
+        ScrollPane scroll=new ScrollPane(body);scroll.setFitToWidth(true);scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);root.setCenter(scroll);body.setMinWidth(0);
         status.getStyleClass().add("m-status");status.setMaxWidth(Double.MAX_VALUE);status.setWrapText(true);root.setBottom(status);
         search.setPromptText("Ne arıyorsun?"); search.setPrefColumnCount(22);
         category.getItems().add(new Choice("","Tüm kategoriler"));category.getSelectionModel().selectFirst();
@@ -70,8 +70,8 @@ public final class MelikeEkran {
         });return root;
     }
     private void nav(){
-        VBox nav=new VBox(10,title("KAMPÜS\nDOLABI","m-brand"),title("@"+username,"m-muted"),btn("Ana sayfa",()->home(true)),btn("Favoriler",()->collection("Favorilerim","/api/favorilerim/ilanlar")),btn("Dolabım",()->collection("Dolabım","/api/ilanlarim")),btn("Profilim",this::profile),btn("Takas tekliflerim",this::swaps),btn("Keşfet / Reels",()->reels(false,0)));
-        nav.getStyleClass().add("m-nav");nav.setPrefWidth(202);nav.setFillWidth(true);
+        VBox nav=new VBox(7,title("KAMPÜS DOLABI","m-brand"),title("@"+username,"m-user"),title("KEŞFET","m-nav-heading"),btn("Ana sayfa",()->home(true)),btn("Keşfet / Reels",()->reels(false,0)),title("KİŞİSEL ALAN","m-nav-heading"),btn("Profilim",this::profile),btn("Favoriler",()->collection("Favorilerim","/api/favorilerim/ilanlar")),btn("Dolabım",()->collection("Dolabım","/api/ilanlarim")),title("İŞLEMLER","m-nav-heading"),btn("Takas tekliflerim",this::swaps));
+        nav.getStyleClass().add("m-nav");nav.setPrefWidth(220);nav.setMinWidth(190);nav.setFillWidth(true);
         if(transactionPanel!=null)nav.getChildren().add(btn("İşlem merkezi",()->openTransactions()));
         Region space=new Region();VBox.setVgrow(space,Priority.ALWAYS);nav.getChildren().addAll(space,btn("Çıkış yap",()->call("POST","/api/auth/cikis",null,r->{token=null;sessionVersion++;back.run();})));root.setLeft(nav);
     }
@@ -81,20 +81,27 @@ public final class MelikeEkran {
     }
     private void home(boolean first){
         if(first)page=0;reset("Kampüs vitrini","İhtiyacın olanı bul, fazlanı paylaş.");
-        HBox filters=new HBox(9,search,category,type,btn("Ara",()->home(true)),btn("Temizle",()->{search.clear();category.getSelectionModel().selectFirst();type.getSelectionModel().selectFirst();home(true);}));filters.setAlignment(Pos.CENTER_LEFT);HBox.setHgrow(search,Priority.ALWAYS);body.getChildren().add(filters);search.setOnAction(e->home(true));
+        VBox hero=new VBox(10,title("Kampüste yeniden hayat bulan parçalar","m-section"),title("Satın al, kirala veya takas et. Kendi dolabından başlayabilirsin.","m-muted"),btn("+ Yeni ilan oluştur",()->editListing(json.createObjectNode())));hero.getStyleClass().add("m-hero");body.getChildren().add(hero);
+        search.setMinWidth(0);search.setMaxWidth(Double.MAX_VALUE);
+        Button find=btn("Ara",()->home(true));find.setMinWidth(70);
+        HBox searchRow=new HBox(10,search,find);searchRow.setAlignment(Pos.CENTER_LEFT);HBox.setHgrow(search,Priority.ALWAYS);
+        category.setPrefWidth(260);category.setMaxWidth(260);type.setPrefWidth(155);
+        FlowPane filters=new FlowPane(10,10,category,type,btn("Temizle",()->{search.clear();category.getSelectionModel().selectFirst();type.getSelectionModel().selectFirst();home(true);}));filters.setAlignment(Pos.CENTER_LEFT);
+        VBox filterCard=new VBox(10,title("İlanları keşfet","m-section"),searchRow,filters);filterCard.getStyleClass().add("m-card");body.getChildren().add(filterCard);search.setOnAction(e->home(true));
         String path="/api/ilanlar?sayfa="+page+"&arama="+URLEncoder.encode(search.getText().trim(),StandardCharsets.UTF_8);
         if(category.getValue()!=null&&!category.getValue().id().isEmpty())path+="&altKategoriId="+category.getValue().id();if(type.getValue()!=null&&!type.getValue().id().isEmpty())path+="&tur="+type.getValue().id();
         call("GET",path,null,r->{cards(r,()->home(false));Button previous=btn("Önceki",()->{page--;home(false);}),next=btn("Sonraki",()->{page++;home(false);});previous.setDisable(page==0);next.setDisable(r.size()<30);body.getChildren().add(new HBox(12,previous,new Label("Sayfa "+(page+1)),next));});
     }
     private void collection(String heading,String path){reset(heading,heading.equals("Dolabım")?"Kendi ürünlerin ve ilan durumları":"Kaydettiğin ürünler");if(heading.equals("Dolabım"))body.getChildren().add(btn("+ Yeni ilan",()->editListing(json.createObjectNode())));else body.getChildren().add(btn("Favori videolar",()->reels(true,0)));call("GET",path,null,r->cards(r,()->collection(heading,path)));}
     private void cards(JsonNode rows,Runnable returnTo){
-        if(!rows.isArray()||rows.isEmpty()){body.getChildren().add(new Label("Gösterilecek ilan bulunamadı."));return;}
+        if(!rows.isArray()||rows.isEmpty()){VBox empty=new VBox(10,title("Henüz gösterilecek ilan yok","m-section"),title("Filtreleri değiştir veya dolabına yeni bir ürün ekle.","m-muted"),btn("Dolabıma git",()->collection("Dolabım","/api/ilanlarim")));empty.getStyleClass().add("m-empty");empty.setAlignment(Pos.CENTER);empty.setMinHeight(175);body.getChildren().add(empty);return;}
         FlowPane grid=new FlowPane(16,16);grid.setPrefWrapLength(850);body.getChildren().add(grid);
-        for(JsonNode n:rows){int id=n.path("id").asInt();VBox card=new VBox(8);card.getStyleClass().add("m-card");card.setPrefWidth(235);card.setMaxWidth(235);
-            StackPane photo=photo(n,"kapakId",210,155);Label heading=title(n.path("baslik").asText(),"m-section");heading.setWrapText(true);
-            card.getChildren().addAll(photo,heading,new Label(n.path("kategori").asText()+" • "+n.path("beden").asText()),title(price(n),"m-price"),new Label("@"+n.path("kullaniciAdi").asText()+" · "+n.path("ilanDurumu").asText()),btn("İncele",()->detail(id,returnTo)));grid.getChildren().add(card);
+        for(JsonNode n:rows){int id=n.path("id").asInt();VBox card=new VBox(8);card.getStyleClass().add("m-card");card.setPrefWidth(248);card.setMaxWidth(248);
+            StackPane photo=photo(n,"kapakId",218,185);Label heading=title(n.path("baslik").asText(),"m-section");heading.setWrapText(true);
+            card.getChildren().addAll(photo,heading,new Label(n.path("kategori").asText()+" • "+n.path("beden").asText()),title(price(n),"m-price"),new Label("@"+n.path("kullaniciAdi").asText()+" · "+displayState(n.path("ilanDurumu").asText())),btn("İncele",()->detail(id,returnTo)));grid.getChildren().add(card);
         }
     }
+    private String displayState(String s){return switch(s){case "AKTIF"->"Yayında";case "PASIF"->"Yayında değil";case "TASLAK"->"Taslak";case "COK_IYI"->"Çok iyi";case "IYI"->"İyi";case "YENI"->"Yeni";case "SATILDI"->"Satıldı";case "REZERVE"->"Rezerve";default->s;};}
     private String price(JsonNode n){StringBuilder b=new StringBuilder();if(n.hasNonNull("satisFiyati"))b.append(n.path("satisFiyati").asText()).append(" ₺ satış  ");if(n.hasNonNull("gunlukUcret"))b.append(n.path("gunlukUcret").asText()).append(" ₺/gün  ");if(n.hasNonNull("takasDegeri"))b.append("Takas");return b.toString().strip();}
     private StackPane photo(JsonNode n,String key,int width,int height){
         StackPane box=new StackPane(new Label("Fotoğraf yok"));box.getStyleClass().add("m-photo");box.setMinSize(width,height);box.setMaxSize(width,height);box.setPrefSize(width,height);
@@ -108,7 +115,9 @@ public final class MelikeEkran {
         call("GET",base,null,n->{
             FlowPane gallery=new FlowPane(10,10);for(JsonNode f:n.path("fotograflar")){StackPane p=new StackPane();p.getStyleClass().add("m-photo");p.setPrefSize(240,210);image(p,base+"/fotograflar/"+f.path("id").asInt(),240,210);gallery.getChildren().add(p);}if(gallery.getChildren().isEmpty())gallery.getChildren().add(photo(n,"kapakId",240,210));
             Label desc=new Label(n.path("aciklama").asText());desc.setWrapText(true);Label defects=new Label("Kusur açıklaması: "+n.path("kusurAciklamasi").asText("Belirtilmemiş"));defects.setWrapText(true);
-            body.getChildren().addAll(title(n.path("baslik").asText(),"m-heading"),gallery,title(price(n),"m-price"),new Label("İlan #"+id+" | @"+n.path("kullaniciAdi").asText()+" | "+n.path("kategori").asText()+" | Beden: "+n.path("beden").asText()),new Label("Ürün durumu: "+n.path("urunDurumu").asText()+" | "+n.path("ilanDurumu").asText()),desc,defects);
+            gallery.setPrefWrapLength(245);gallery.setPrefWidth(245);gallery.setMaxWidth(245);
+            VBox info=new VBox(12,title(n.path("baslik").asText(),"m-heading"),title(price(n),"m-price"),title("İlan #"+id+"  ·  @"+n.path("kullaniciAdi").asText(),"m-muted"),title(n.path("kategori").asText()+"  ·  Beden: "+n.path("beden").asText(),"m-section"),title(displayState(n.path("urunDurumu").asText())+"  ·  "+displayState(n.path("ilanDurumu").asText()),"m-muted"),desc,defects);info.setPrefWidth(380);info.setMaxWidth(380);
+            FlowPane product=new FlowPane(22,18,gallery,info);product.getStyleClass().add("m-card");product.setAlignment(Pos.TOP_LEFT);body.getChildren().add(product);
             if(n.path("kullaniciId").asInt()==userId)ownListing(n,base,returnTo);
             if(n.path("ilanDurumu").asText().equals("AKTIF")&&!truth(n.path("adminGizlendi"))){
                 HBox actions=new HBox(8,btn("Favoriye ekle",()->call("POST",base+"/favori",null,x->note("Favoriye eklendi."))),btn("Favoriden çıkar",()->call("DELETE",base+"/favori",null,x->note("Favoriden çıkarıldı."))));body.getChildren().add(actions);
@@ -172,9 +181,9 @@ public final class MelikeEkran {
     private void loadVideo(String base,StackPane view){String access=token;int v=version,s=sessionVersion;workers.execute(()->{java.nio.file.Path file=null;try{byte[] bytes=send("GET",base+"/video",null,access).body();file=java.nio.file.Files.createTempFile("kampus-reel-",".mp4");file.toFile().deleteOnExit();java.nio.file.Files.write(file,bytes);final java.nio.file.Path local=file;Platform.runLater(()->{if(v!=version||s!=sessionVersion){try{java.nio.file.Files.deleteIfExists(local);}catch(java.io.IOException ignored){}return;}try{playingFile=local;player=new javafx.scene.media.MediaPlayer(new javafx.scene.media.Media(local.toUri().toString()));javafx.scene.media.MediaView mv=new javafx.scene.media.MediaView(player);mv.setFitWidth(570);mv.setFitHeight(350);mv.setPreserveRatio(true);view.getChildren().setAll(mv);player.setOnError(()->{if(v==version&&s==sessionVersion&&player!=null&&player.getError()!=null)note("Video oynatılamadı: "+player.getError().getMessage());});player.setOnReady(()->{if(v==version&&s==sessionVersion){player.play();call("POST",base+"/goruntule",null,r->{});}});}catch(Exception ex){clearVideo();view.getChildren().setAll(new Label("Video oynatılamadı: "+ex.getMessage()));}});}catch(Exception ex){if(file!=null)try{java.nio.file.Files.deleteIfExists(file);}catch(java.io.IOException ignored){}Platform.runLater(()->{if(v==version&&s==sessionVersion)view.getChildren().setAll(new Label("Video yüklenemedi: "+ex.getMessage()));});}});}
     private void upload(String path,boolean video,Map<String,String> fields,Runnable done){javafx.stage.FileChooser chooser=new javafx.stage.FileChooser();chooser.setTitle(video?"MP4 video seç":"Fotoğraf seç");chooser.getExtensionFilters().add(video?new javafx.stage.FileChooser.ExtensionFilter("MP4 video","*.mp4"):new javafx.stage.FileChooser.ExtensionFilter("JPEG / PNG","*.jpg","*.jpeg","*.png"));java.io.File file=chooser.showOpenDialog(root.getScene().getWindow());if(file==null)return;long limit=video?30_000_000L:5_000_000L;if(file.length()==0||file.length()>limit){note("Dosya boş veya boyut sınırını aşıyor.");return;}String access=token;int v=version,s=sessionVersion;note("Dosya yükleniyor…");workers.execute(()->{try{String boundary="Kampus"+java.util.UUID.randomUUID();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();for(var entry:fields.entrySet())out.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+entry.getKey()+"\"\r\n\r\n"+entry.getValue()+"\r\n").getBytes(StandardCharsets.UTF_8));String lower=file.getName().toLowerCase(java.util.Locale.ROOT),mime=video?"video/mp4":lower.endsWith(".png")?"image/png":"image/jpeg",filename=video?"video.mp4":lower.endsWith(".png")?"photo.png":"photo.jpg";out.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"dosya\"; filename=\""+filename+"\"\r\nContent-Type: "+mime+"\r\n\r\n").getBytes(StandardCharsets.UTF_8));java.nio.file.Files.copy(file.toPath(),out);out.write(("\r\n--"+boundary+"--\r\n").getBytes(StandardCharsets.UTF_8));var req=HttpRequest.newBuilder(URI.create("http://127.0.0.1:8080"+path)).timeout(Duration.ofSeconds(90)).header("Authorization","Bearer "+access).header("Content-Type","multipart/form-data; boundary="+boundary).POST(HttpRequest.BodyPublishers.ofByteArray(out.toByteArray())).build();var res=http.send(req,HttpResponse.BodyHandlers.ofString());if(res.statusCode()<200||res.statusCode()>=300)throw new IllegalStateException("HTTP "+res.statusCode()+" — Dosya yüklenemedi. Boyut ve biçimi kontrol et.");Platform.runLater(()->{if(v==version&&s==sessionVersion){done.run();note("Dosya yüklendi.");}});}catch(Exception ex){Platform.runLater(()->{if(v==version&&s==sessionVersion)note(ex.getMessage());});}});}
 
-    private void reset(String heading,String sub){clearVideo();version++;body.getChildren().setAll(title(heading,"m-heading"),title(sub,"m-muted"));body.setAlignment(Pos.TOP_LEFT);note("");}
+    private void reset(String heading,String sub){clearVideo();version++;body.getChildren().setAll(title(heading,"m-heading"),title(sub,"m-muted"));body.setAlignment(Pos.TOP_LEFT);if(root.getCenter() instanceof ScrollPane sc)sc.setVvalue(0);note("");}
     private Label title(String value,String css){Label l=new Label(value);l.getStyleClass().add(css);l.setWrapText(true);return l;}
-    private Button btn(String name,Runnable action){Button b=new Button(name);b.setOnAction(e->action.run());return b;}
+    private Button btn(String name,Runnable action){Button b=new Button(name);b.setMinWidth(Region.USE_PREF_SIZE);b.setOnAction(e->action.run());return b;}
     private void note(String text){status.setText(text);}
     private void call(String method,String path,Object data,Consumer<JsonNode> done){
         final int view=version,session=sessionVersion;final String access=token;note("Sunucuya bağlanılıyor…");
