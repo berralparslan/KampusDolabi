@@ -25,4 +25,10 @@ public class ReelsController {
     @PostMapping("/reels/{id}/yorumlar") @ResponseStatus(HttpStatus.CREATED) public void yorum(@AuthenticationPrincipal OturumResponse o,@PathVariable int id,@RequestBody YorumRequest r){s.yorum(o.kullaniciId(),id,r.yorum());}
     @DeleteMapping("/reels/{id}/yorumlar/{yorumId}") @ResponseStatus(HttpStatus.NO_CONTENT) public void yorumSil(@AuthenticationPrincipal OturumResponse o,@PathVariable int id,@PathVariable int yorumId){s.yorumSil(o.kullaniciId(),id,yorumId);}
     @DeleteMapping("/reels/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void pasif(@AuthenticationPrincipal OturumResponse o,@PathVariable int id){s.pasif(o.kullaniciId(),id);}
+
+    public record KdBilgi(String aciklama,Boolean yorumlarAcik,Integer ilanId){}
+    @PutMapping("/reels/{id}/bilgi")
+    public Map<String,Object> kdDuzenle(@AuthenticationPrincipal OturumResponse o,@PathVariable("id") int id,@RequestBody KdBilgi form){
+        return s.kdBilgi(o.kullaniciId(),id,form.aciklama(),form.yorumlarAcik(),form.ilanId());
+    }
 }

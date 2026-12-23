@@ -46,4 +46,33 @@ public class ReelsService {
     @Transactional public void yorum(int uid,int id,String y){if(y==null||y.isBlank()||y.length()>500)throw hata(HttpStatus.BAD_REQUEST,"Gecersiz yorum.");gorunur(uid,id);if(!Boolean.TRUE.equals(jdbc.queryForObject("SELECT yorumlar_acik FROM reels WHERE id=?",Boolean.class,id)))throw hata(HttpStatus.FORBIDDEN,"Yorumlar kapali.");jdbc.update("INSERT INTO reels_yorumlari(reels_id,kullanici_id,yorum) VALUES (?,?,?)",id,uid,y.trim());}
     @Transactional public void yorumSil(int uid,int id,int yorum){if(jdbc.update("UPDATE reels_yorumlari SET silindi=TRUE WHERE id=? AND reels_id=? AND kullanici_id=?",yorum,id,uid)!=1)throw hata(HttpStatus.NOT_FOUND,"Yorum bulunamadi.");}
     @Transactional public void pasif(int uid,int id){if(jdbc.update("UPDATE reels SET aktif=FALSE WHERE id=? AND kullanici_id=?",id,uid)!=1)throw hata(HttpStatus.NOT_FOUND,"Video bulunamadi.");}
+
+    @Transactional
+    public Map<String,Object> kdBilgi(int uid,int id,String desc,Boolean comments,Integer listing){
+        if(desc==null||desc.length()>500||comments==null||(listing!=null&&listing<1))
+            throw hata(HttpStatus.BAD_REQUEST,"Açıklama en fazla 500 karakter olmalı.");
+        hesap.hesapKontrol(uid);
+        var own=jdbc.queryForList("SELECT ilan_id FROM reels WHERE id=? AND kullanici_id=? AND aktif=TRUE AND admin_gizlendi=FALSE FOR UPDATE",Integer.class,id,uid);
+        if(own.isEmpty())throw hata(HttpStatus.NOT_FOUND,"Düzenlenebilir video bulunamadı.");
+        String name="";
+        if(listing!=null){
+            var names=jdbc.queryForList("SELECT baslik FROM ilanlar WHERE id=? AND kullanici_id=? AND ilan_durumu='AKTIF' AND admin_gizlendi=FALSE FOR UPDATE",String.class,listing,uid);
+            if(names.isEmpty())throw hata(HttpStatus.FORBIDDEN,"Kendi aktif ilanını seç.");
+            name=names.get(0);
+        }
+        if(Objects.equals(own.get(0),listing)){
+            jdbc.update("UPDATE reels SET aciklama=?,yorumlar_acik=? WHERE id=? AND kullanici_id=?",desc.strip(),comments,id,uid);
+        }else{
+            Integer slot=null;
+            if(listing!=null){
+                var used=jdbc.queryForList("SELECT ilan_video_sirasi FROM reels WHERE ilan_id=? FOR UPDATE",Integer.class,listing);
+                for(int i=1;i<=3;i++)if(!used.contains(i)){slot=i;break;}
+                if(slot==null)throw hata(HttpStatus.CONFLICT,"Bu ilanda zaten 3 video var.");
+            }
+            jdbc.update("UPDATE reels SET aciklama=?,yorumlar_acik=?,ilan_id=?,ilan_video_sirasi=? WHERE id=? AND kullanici_id=?",desc.strip(),comments,listing,slot,id,uid);
+        }
+        Map<String,Object> out=new LinkedHashMap<>();
+        out.put("aciklama",desc.strip());out.put("yorumlarAcik",comments);out.put("ilanId",listing);out.put("ilanBaslik",name);
+        return out;
+    }
 }
