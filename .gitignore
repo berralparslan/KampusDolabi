@@ -22,3 +22,33 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+# Maven
+target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+secrets.properties
+*.pem
+*.key
+
+# Kullanici medya dosyalari
+uploads/
+media/
+backups/
+
+# Gecici dosyalar
+*.tmp
+*.log
+
+# Isletim sistemi
+.DS_Store
+Thumbs.db
