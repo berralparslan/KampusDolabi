@@ -15,10 +15,10 @@ public class ReelsVideoStorageService {
     public record Video(String ad,long boyut,BigDecimal sure){}
     private Path yol(String ad){if(ad==null||!ad.matches("[0-9a-f-]{36}\\.mp4"))throw hata(HttpStatus.NOT_FOUND,"Video bulunamadi.");return root.resolve(ad);}
     public Video kaydet(MultipartFile f){
-        if(f==null||f.isEmpty()||f.getSize()>30_000_000)throw hata(HttpStatus.BAD_REQUEST,"MP4 en fazla 30 MB olabilir.");
+        if(f==null||f.isEmpty()||f.getSize()>100_000_000)throw hata(HttpStatus.BAD_REQUEST,"MP4 en fazla 100 MB olabilir.");
         String ad=UUID.randomUUID()+".mp4";Path p=yol(ad);
         try{Files.createDirectories(root);try(var in=f.getInputStream()){Files.copy(in,p);}
-            long boyut=Files.size(p);if(boyut<16||boyut>30_000_000)throw hata(HttpStatus.BAD_REQUEST,"Gecersiz boyut.");
+            long boyut=Files.size(p);if(boyut<16||boyut>100_000_000)throw hata(HttpStatus.BAD_REQUEST,"Gecersiz boyut.");
             BigDecimal sure=sure(p);return new Video(ad,boyut,sure);
         }catch(IOException e){sil(ad);throw hata(HttpStatus.BAD_REQUEST,"Video okunamadi.");}catch(RuntimeException e){sil(ad);throw e;}
     }

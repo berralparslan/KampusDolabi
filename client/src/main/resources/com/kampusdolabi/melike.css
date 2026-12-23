@@ -1,40 +1,803 @@
-.melike-root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-background-color: #f5f1ea; }
-.melike-root .scroll-pane, .melike-root .scroll-pane > .viewport { -fx-background-color: #f5f1ea; }
-.melike-root .label { -fx-text-fill: #493e38; }
-.melike-root .m-nav { -fx-background-color: #e3d9d0; -fx-padding: 26 16; }
-.melike-root .m-nav .button { -fx-max-width: infinity; -fx-alignment: center-left; }
-.melike-root .m-brand { -fx-font-size: 23px; -fx-font-weight: bold; -fx-padding: 0 0 16 0; }
-.melike-root .m-heading { -fx-font-size: 30px; -fx-font-weight: bold; }
-.melike-root .m-section { -fx-font-size: 17px; -fx-font-weight: bold; }
-.melike-root .m-muted { -fx-text-fill: #77665d; -fx-font-size: 14px; }
-.melike-root .m-price { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #64534a; }
-.melike-root .button { -fx-background-color: #806c60; -fx-text-fill: white; -fx-padding: 10 14; -fx-background-radius: 7; -fx-cursor: hand; }
-.melike-root .button:hover { -fx-background-color: #64534a; }
-.melike-root .text-field, .melike-root .combo-box, .melike-root .password-field { -fx-background-color: white; -fx-border-color: #d7c8bc; -fx-background-radius: 7; -fx-border-radius: 7; -fx-padding: 8; }
-.melike-root .m-card { -fx-padding: 12; -fx-background-color: white; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #ded3c8; }
-.melike-root .m-photo { -fx-background-color: #eee5db; -fx-background-radius: 8; }
-.melike-root .m-status { -fx-padding: 9 18; -fx-background-color: #eee5db; }
 
-/* Final shared visual language: original lületaşı / vizon palette. */
-.button { -fx-background-insets: 0; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 10 15; }
-.button:focused { -fx-border-color: #b29d90; -fx-border-radius: 9; }
-.button:disabled { -fx-opacity: 0.45; }
-.text-field, .password-field, .combo-box, .date-picker, .text-area { -fx-border-color: #d7c8bc; -fx-border-radius: 9; -fx-background-radius: 9; -fx-background-color: white; -fx-padding: 8; }
-.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused { -fx-border-color: #806c60; }
-.text-area .content { -fx-background-color: white; }
-.scroll-pane { -fx-border-color: transparent; -fx-padding: 0; }
-.scroll-bar:vertical .thumb { -fx-background-color: #b29d90; -fx-background-radius: 8; }
+/* ==================================================
+   KAMPUS DOLABI - LUXURY EDITORIAL
+   Burgundy / Ivory / Champagne
+   ================================================== */
 
-.melike-root .m-nav { -fx-padding: 24 15 18 15; -fx-border-color: transparent #d7c8bc transparent transparent; }
-.melike-root .m-brand { -fx-font-size: 21px; -fx-padding: 0 0 4 0; }
-.melike-root .m-user { -fx-background-color: #f5f1ea; -fx-background-radius: 8; -fx-padding: 9 10; -fx-text-fill: #493e38; }
-.melike-root .m-nav-heading { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #77665d; -fx-padding: 10 0 2 5; }
-.melike-root .m-nav .button { -fx-background-color: transparent; -fx-text-fill: #493e38; -fx-padding: 9 12; -fx-font-weight: normal; }
-.melike-root .m-nav .button:hover, .melike-root .m-nav .button:focused { -fx-background-color: #806c60; -fx-text-fill: white; }
-.melike-root .m-heading { -fx-font-size: 30px; }
-.melike-root .m-card { -fx-padding: 15; -fx-background-radius: 14; -fx-border-radius: 14; }
-.melike-root .m-hero { -fx-background-color: #e3d9d0; -fx-background-radius: 15; -fx-padding: 24; }
-.melike-root .m-hero .m-section { -fx-font-size: 22px; }
-.melike-root .m-empty { -fx-background-color: #ffffff; -fx-background-radius: 14; -fx-border-color: #ded3c8; -fx-border-radius: 14; -fx-padding: 24; }
-.melike-root .m-price { -fx-font-size: 18px; }
-.melike-root .m-status { -fx-font-size: 12px; }
+.melike-root {
+    -fx-font-family: "Inter";
+    -fx-font-size: 13px;
+    -fx-background-color: #F7F3EE;
+}
+
+.melike-root .scroll-pane,
+.melike-root .scroll-pane > .viewport {
+    -fx-background-color: #F7F3EE;
+}
+
+.melike-root .scroll-pane {
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.melike-root .label {
+    -fx-text-fill: #30282A;
+}
+
+/* ================ SOL NAVIGASYON ================ */
+
+.melike-root .m-nav {
+    -fx-background-color: linear-gradient(to bottom, #713B46, #542C35);
+    -fx-padding: 28 17 22 17;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(50,25,30,0.14), 18, 0.12, 3, 0);
+}
+
+.melike-root .m-brand {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF9F3;
+    -fx-padding: 0 0 7 0;
+}
+
+.melike-root .m-user {
+    -fx-background-color: #814F59;
+    -fx-background-radius: 12;
+    -fx-border-color: #956873;
+    -fx-border-radius: 12;
+    -fx-padding: 10 12;
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-nav-heading {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DCC5C1;
+    -fx-padding: 16 0 4 9;
+}
+
+.melike-root .m-nav .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F6EDE9;
+    -fx-font-weight: normal;
+    -fx-alignment: center-left;
+    -fx-max-width: infinity;
+    -fx-padding: 12 13;
+    -fx-background-radius: 11;
+}
+
+.melike-root .m-nav .button:hover,
+.melike-root .m-nav .button:focused {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ================ BASLIKLAR ================ */
+
+.melike-root .m-heading {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #30282A;
+}
+
+.melike-root .m-section {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A2B2E;
+}
+
+.melike-root .m-muted {
+    -fx-font-size: 13px;
+    -fx-text-fill: #81736F;
+}
+
+.melike-root .m-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9B626B;
+}
+
+/* ================ ANA BANNER ================ */
+
+.melike-root .m-hero {
+    -fx-background-color: linear-gradient(to bottom right, #713B46, #542C35);
+    -fx-background-radius: 21;
+    -fx-padding: 30 32;
+    -fx-border-color: #87535D;
+    -fx-border-radius: 21;
+    -fx-effect: dropshadow(gaussian, rgba(60,30,35,0.17), 22, 0.15, 0, 7);
+}
+
+.melike-root .m-hero-title {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-hero-copy {
+    -fx-font-size: 14px;
+    -fx-text-fill: #EBDDD8;
+}
+
+.melike-root .m-hero-actions .button {
+    -fx-background-color: #D8C6AD;
+    -fx-text-fill: #542C35;
+    -fx-font-weight: bold;
+    -fx-padding: 12 18;
+}
+
+.melike-root .m-hero-actions .button:hover {
+    -fx-background-color: #E9DCCB;
+}
+
+/* ================ KATEGORI ETIKETLERI ================ */
+
+.melike-root .m-chip {
+    -fx-background-color: #F0E8E2;
+    -fx-background-radius: 20;
+    -fx-border-color: #E1D4CC;
+    -fx-border-radius: 20;
+    -fx-padding: 7 13;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #713B46;
+}
+
+/* ================ URUN KARTLARI ================ */
+
+.melike-root .m-card {
+    -fx-padding: 17;
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 17;
+    -fx-border-radius: 17;
+    -fx-border-color: #E9DED7;
+    -fx-effect: dropshadow(gaussian, rgba(60,40,35,0.08), 16, 0.12, 0, 5);
+}
+
+.melike-root .m-card:hover {
+    -fx-border-color: #B88D91;
+}
+
+.melike-root .m-empty {
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 18;
+    -fx-border-color: #E9DED7;
+    -fx-border-radius: 18;
+    -fx-padding: 28;
+}
+
+.melike-root .m-photo {
+    -fx-background-color: #EDE4DF;
+    -fx-background-radius: 13;
+    -fx-border-radius: 13;
+    -fx-border-color: #E7DAD3;
+}
+
+.melike-root .m-price {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #713B46;
+}
+
+/* ================ BUTONLAR ================ */
+
+.melike-root .button {
+    -fx-background-color: #713B46;
+    -fx-text-fill: #FFF9F3;
+    -fx-font-weight: bold;
+    -fx-padding: 11 16;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+}
+
+.melike-root .button:hover {
+    -fx-background-color: #542C35;
+}
+
+.melike-root .button:focused {
+    -fx-border-color: #C7A5A5;
+    -fx-border-radius: 10;
+}
+
+.melike-root .button:disabled {
+    -fx-opacity: 0.48;
+}
+
+.melike-root .m-secondary-button {
+    -fx-background-color: #F0E7E1;
+    -fx-text-fill: #713B46;
+}
+
+.melike-root .m-secondary-button:hover {
+    -fx-background-color: #E5D5CE;
+}
+
+/* ================ FORM ALANLARI ================ */
+
+.melike-root .text-field,
+.melike-root .password-field,
+.melike-root .combo-box,
+.melike-root .date-picker,
+.melike-root .text-area {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #E0D2CA;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12;
+    -fx-text-fill: #30282A;
+}
+
+.melike-root .text-field:focused,
+.melike-root .password-field:focused,
+.melike-root .text-area:focused,
+.melike-root .combo-box:focused {
+    -fx-border-color: #9B626B;
+    -fx-border-width: 1.4;
+}
+
+.melike-root .text-area .content {
+    -fx-background-color: #FFFCF8;
+}
+
+/* ================ DURUM ALANI ================ */
+
+.melike-root .m-status {
+    -fx-padding: 10 20;
+    -fx-background-color: #EFE5DF;
+    -fx-text-fill: #713B46;
+    -fx-font-size: 12px;
+}
+
+/* ================ REELS ================ */
+
+.melike-root .m-reel-toolbar {
+    -fx-padding: 0 0 7 0;
+}
+
+.melike-root .m-reel-card {
+    -fx-padding: 14;
+    -fx-spacing: 9;
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 18;
+    -fx-border-color: #E9DED7;
+    -fx-border-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(60,40,35,0.10), 18, 0.13, 0, 5);
+}
+
+.melike-root .m-reel-cover {
+    -fx-background-color: linear-gradient(to bottom right, #713B46, #30282A);
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #A77B80;
+}
+
+.melike-root .m-reel-mark {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF9F3;
+    -fx-padding: 13;
+}
+
+.melike-root .m-reel-play {
+    -fx-font-size: 32px;
+    -fx-text-fill: #FFF9F3;
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 40;
+    -fx-padding: 12 19;
+}
+
+.melike-root .m-reel-duration {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #542C35;
+    -fx-background-color: #F0E7E1;
+    -fx-background-radius: 12;
+    -fx-padding: 5 9;
+    -fx-translate-x: -9;
+    -fx-translate-y: -9;
+}
+
+.melike-root .m-reel-meta {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9B7778;
+}
+
+.melike-root .m-reel-layout {
+    -fx-padding: 6 0 18 0;
+}
+
+.melike-root .m-reel-video {
+    -fx-background-color: #211B1D;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: #DCCBC5;
+    -fx-effect: dropshadow(gaussian, rgba(45,30,30,0.20), 20, 0.18, 0, 7);
+}
+
+.melike-root .m-reel-info {
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: #E9DED7;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(60,40,35,0.08), 16, 0.12, 0, 4);
+}
+
+.melike-root .m-reel-caption {
+    -fx-font-size: 14px;
+    -fx-text-fill: #625456;
+}
+
+.melike-root .m-reel-actions {
+    -fx-padding: 3 0 8 0;
+}
+
+.melike-root .m-comments {
+    -fx-padding: 4 0 8 0;
+}
+
+.melike-root .m-reel-product {
+    -fx-background-color: #F3EAE5;
+    -fx-background-radius: 13;
+    -fx-border-color: #E5D8D1;
+    -fx-border-radius: 13;
+    -fx-padding: 14;
+}
+
+/* ================ KAYDIRMA CUBUGU ================ */
+
+.melike-root .scroll-bar:vertical .thumb {
+    -fx-background-color: #B58E91;
+    -fx-background-radius: 8;
+}
+
+/* ===== LUXURY BRAND LOGO ===== */
+
+.melike-root .m-logo-icon {
+    -fx-background-color: rgba(216,198,173,0.12);
+    -fx-background-radius: 13;
+    -fx-border-color: rgba(216,198,173,0.45);
+    -fx-border-radius: 13;
+}
+
+.melike-root .m-brand-line {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-brand-tagline {
+    -fx-font-family: "Inter";
+    -fx-font-size: 7.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D8C6AD;
+}
+
+/* ===== BURGUNDY NAVIGATION ===== */
+
+.melike-root .m-nav {
+    -fx-background-color: linear-gradient(
+        to bottom, #713B46, #542C35
+    );
+    -fx-padding: 28 17 22 17;
+    -fx-border-color: transparent;
+}
+
+.melike-root .m-nav .m-nav-heading {
+    -fx-text-fill: #DCC5C1;
+}
+
+.melike-root .m-nav .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F6EDE9;
+}
+
+.melike-root .m-nav .button:hover,
+.melike-root .m-nav .button:focused {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+}
+
+/* ===== BURGUNDY HERO ===== */
+
+.melike-root .m-hero {
+    -fx-background-color: linear-gradient(
+        to bottom right, #713B46, #542C35
+    );
+    -fx-border-color: #87535D;
+}
+
+.melike-root .m-hero-title {
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-hero-copy {
+    -fx-text-fill: #EBDDD8;
+}
+
+.melike-root .m-hero .m-eyebrow {
+    -fx-text-fill: #D8C6AD;
+}
+
+/* ===== LUXURY BRAND LOGO ===== */
+
+.melike-root .m-logo-icon {
+    -fx-background-color: rgba(216,198,173,0.12);
+    -fx-background-radius: 13;
+    -fx-border-color: rgba(216,198,173,0.45);
+    -fx-border-radius: 13;
+}
+
+.melike-root .m-brand-line {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 25px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-brand-line {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 25px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFF9F3;
+}
+
+.melike-root .m-brand-tagline {
+    -fx-font-family: "Playfair Display";
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+    -fx-text-fill: #EBDCCB;
+    -fx-alignment: center;
+}
+}
+
+.melike-root .m-brand-tagline {
+    -fx-font-family: "Inter";
+    -fx-font-size: 7.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D8C6AD;
+}
+
+
+
+/* KD_VITRIN_1 */
+.melike-root, .melike-root .scroll-pane > .viewport {
+    -fx-background-color: linear-gradient(to bottom right,#F9F3EA,#F0DFD5);
+}
+.melike-root .kd-side, .melike-root .kd-side > .viewport, .melike-root .m-nav {
+    -fx-background-color: linear-gradient(to bottom,#592433,#421622);
+    -fx-background-insets: 0; -fx-border-width: 0;
+}
+.melike-root .m-nav { -fx-padding: 12 15 16 15; -fx-effect: null; }
+.melike-root .m-nav .m-brand-line { -fx-font-family: "Georgia"; -fx-text-fill: #FFF6EB; -fx-font-size: 23px; }
+.melike-root .m-nav .m-brand-tagline { -fx-font-size: 12px; -fx-text-fill: #EFDDCF; }
+.melike-root .m-nav .m-user {
+    -fx-background-color: #743D49; -fx-border-color: #A5727A; -fx-text-fill: #FFFAF2;
+    -fx-font-size: 14px; -fx-padding: 9 14;
+}
+.melike-root .m-nav .kd-group { -fx-padding: 13 5 4 5; }
+.melike-root .m-nav .m-nav-heading {
+    -fx-font-family: "Segoe UI"; -fx-font-size: 15px; -fx-font-weight: bold;
+    -fx-text-fill: #F3D5A6; -fx-padding: 0;
+}
+.melike-root .kd-rule { -fx-background-color: #C39F75; }
+.melike-root .m-nav .button {
+    -fx-text-fill: #FFFAF2; -fx-font-family: "Segoe UI"; -fx-font-size: 14px;
+    -fx-padding: 8 13; -fx-alignment: center-left;
+    -fx-background-color: rgba(255,240,226,0.06);
+    -fx-border-color: #C09A79; -fx-border-width: 1;
+    -fx-border-radius: 10; -fx-background-radius: 10;
+}
+.melike-root .m-nav .button .kd-icon {
+    -fx-fill: transparent; -fx-stroke: #F3D5A6; -fx-stroke-width: 1.5;
+}
+.melike-root .m-nav .button:hover, .melike-root .m-nav .button:focused {
+    -fx-background-color: #804450; -fx-border-color: #FFE4B7;
+}
+.melike-root .m-nav .button.kd-current {
+    -fx-background-color: #F8E8D4; -fx-text-fill: #501D29;
+    -fx-border-color: #F8E8D4; -fx-font-weight: bold;
+}
+.melike-root .m-nav .button.kd-current .kd-icon { -fx-stroke: #592433; }
+.melike-root .m-heading { -fx-font-family: "Segoe UI"; -fx-text-fill: #321D23; }
+.melike-root .m-hero {
+    -fx-background-color: #501629;
+    -fx-background-image: url("kd-vitrin-butik.png");
+    -fx-background-repeat: no-repeat; -fx-background-size: cover;
+    -fx-background-position: center 33%;
+    -fx-border-color: transparent; -fx-padding: 26 30;
+}
+.melike-root .m-hero .m-hero-title { -fx-font-family: "Segoe UI"; -fx-text-fill: #FFFBF4; }
+.melike-root .m-hero .m-eyebrow { -fx-text-fill: #EBCFA6; }
+.melike-root .m-hero .m-hero-copy { -fx-text-fill: #FFF3ED; }
+.melike-root .m-hero .m-hero-actions .button {
+    -fx-background-color: #F6E3C7; -fx-text-fill: #501629;
+    -fx-padding: 11 17; -fx-border-color: #F6E3C7; -fx-border-radius: 10;
+}
+.melike-root .m-hero .m-hero-actions .button.kd-watch {
+    -fx-background-color: #572132; -fx-text-fill: #FFE4BB; -fx-border-color: #E9C395;
+}
+.melike-root .m-hero .m-hero-actions .button:hover { -fx-background-color: #FFFAF1; -fx-text-fill: #501629; }
+.melike-root .m-card {
+    -fx-background-color: #FFFCF8; -fx-border-color: #EBDBCF;
+    -fx-effect: dropshadow(gaussian,rgba(66,31,33,0.12),13,0.08,0,4);
+}
+.melike-root .m-card:hover { -fx-border-color: #CA9B9D; }
+.melike-root .m-card .button.kd-review, .melike-root .button.kd-clean {
+    -fx-background-color: #FFFCF8; -fx-border-color: #682B3A; -fx-text-fill: #5B1E30;
+    -fx-border-width: 1.3; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 15;
+}
+.melike-root .m-card .button.kd-review { -fx-max-width: infinity; -fx-alignment: center; }
+.melike-root .m-card .button.kd-review:hover, .melike-root .button.kd-clean:hover,
+.melike-root .m-card .button.kd-review:focused, .melike-root .button.kd-clean:focused {
+    -fx-background-color: #602535; -fx-text-fill: white;
+}
+.melike-root .m-price { -fx-text-fill: #601E30; }
+.melike-root .m-status { -fx-background-color: #F0DFD5; }
+/* KD_VITRIN_END */
+
+
+/* KD_SWAP_V1 */
+.melike-root .ks-hero {
+    -fx-padding:26 30; -fx-background-radius:19;
+    -fx-background-color:linear-gradient(to right,#511927,#803F4B);
+}
+.melike-root .ks-heading { -fx-font-family:"Georgia"; -fx-font-size:30px; -fx-font-weight:bold; -fx-text-fill:#FFF9EE; }
+.melike-root .ks-limit { -fx-text-fill:#F9E2CC; }
+.melike-root .button.ks-refresh {
+    -fx-background-color:transparent; -fx-text-fill:#FFF1D9; -fx-border-color:#DBBC96; -fx-border-radius:10;
+}
+.melike-root .button.ks-refresh:hover { -fx-background-color:#532132; }
+.melike-root .ks-wait, .melike-root .ks-yes, .melike-root .ks-no {
+    -fx-background-radius:18; -fx-padding:7 14; -fx-font-weight:bold; -fx-font-size:13px;
+}
+.melike-root .ks-wait { -fx-background-color:#F7E7C7; -fx-text-fill:#694615; }
+.melike-root .ks-yes { -fx-background-color:#E1F1E5; -fx-text-fill:#215A40; }
+.melike-root .ks-no { -fx-background-color:#FBE0DB; -fx-text-fill:#852F38; }
+.melike-root .button.ks-tab, .melike-root .button.ks-picked {
+    -fx-border-color:#C9A9A0; -fx-border-radius:11; -fx-background-radius:11;
+    -fx-background-color:#FFFBF7; -fx-text-fill:#602535; -fx-padding:10 19;
+}
+.melike-root .button.ks-tab:hover { -fx-background-color:#F4DCCA; }
+.melike-root .button.ks-picked { -fx-background-color:#602535; -fx-border-color:#602535; -fx-text-fill:white; }
+.melike-root .ks-empty, .melike-root .ks-offer {
+    -fx-background-color:#FFFCF8; -fx-background-radius:18; -fx-border-radius:18;
+    -fx-border-color:#E6D5C8; -fx-padding:24;
+    -fx-effect:dropshadow(gaussian,rgba(72,36,39,0.10),15,0.10,0,5);
+}
+.melike-root .ks-round { -fx-background-color:#F4E5D7; -fx-background-radius:50; }
+.melike-root .ks-arrows { -fx-fill:transparent; -fx-stroke:#723747; -fx-stroke-width:3; }
+.melike-root .ks-empty-title { -fx-font-size:24px; -fx-font-family:"Georgia"; -fx-text-fill:#562633; -fx-font-weight:bold; }
+.melike-root .ks-message { -fx-text-fill:#705C59; -fx-font-size:14px; }
+.melike-root .ks-title, .melike-root .ks-product { -fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill:#502432; }
+.melike-root .ks-item { -fx-padding:16; -fx-background-color:#F7EEE6; -fx-background-radius:13; }
+.melike-root .ks-caption { -fx-text-fill:#7A5550; -fx-font-size:13px; }
+.melike-root .ks-pair { -fx-font-size:29px; -fx-text-fill:#743749; }
+.melike-root .ks-item .button.ks-link { -fx-background-color:transparent; -fx-text-fill:#65293B; -fx-padding:5 0; -fx-underline:true; }
+/* KD_SWAP_END */
+
+
+/* KD_GOLD_V1 */
+.melike-root .kd-side, .melike-root .kd-side > .viewport, .melike-root .m-nav {
+    -fx-background-color: linear-gradient(to bottom,#713B46,#542C35);
+}
+.melike-root .m-nav .m-brand-line {
+    -fx-text-fill:linear-gradient(to bottom,#FFF2AB,#E6B949 62%,#FFF0A4);
+    -fx-effect:dropshadow(gaussian,rgba(246,182,50,0.34),6,0.1,0,0);
+}
+.melike-root .m-nav .button { -fx-border-color:#D7B56D; }
+.melike-root .m-nav .button .kd-icon { -fx-stroke:#F5D583; }
+.melike-root .m-nav .button.kd-current .kd-icon { -fx-stroke:#542C35; }
+.melike-root .m-nav .kd-rule { -fx-background-color:#D4AF37; }
+.melike-root .kg-header {
+    -fx-background-color:linear-gradient(to right,#713B46,#542C35);
+    -fx-padding:18 24; -fx-background-radius:16; -fx-border-color:#D4AF37;
+    -fx-border-radius:16; -fx-effect:dropshadow(gaussian,rgba(79,39,31,0.14),13,0.12,0,4);
+}
+.melike-root .kg-header .m-heading {
+    -fx-font-family:"Georgia"; -fx-font-size:31px; -fx-text-fill:#FFF5E5;
+}
+.melike-root .kg-header .m-muted { -fx-text-fill:#F7E8D7; -fx-font-size:14px; }
+.melike-root .kg-header .button {
+    -fx-background-color:linear-gradient(to bottom,#FFEFB3,#EDC768 70%,#D4AF37);
+    -fx-text-fill:#45252D; -fx-border-color:#F6D57D; -fx-border-radius:10;
+    -fx-font-size:14px; -fx-padding:11 20;
+}
+.melike-root .kg-header .button:hover { -fx-background-color:#FFE8A4; }
+.melike-root .m-card.kg-product {
+    -fx-background-color:linear-gradient(to bottom,#FFFBF1,#FFF5E5);
+    -fx-border-color:#DCBB78; -fx-padding:8 8 10 8;
+    -fx-border-radius:17; -fx-background-radius:17;
+    -fx-effect:dropshadow(gaussian,rgba(92,49,27,0.13),11,0.10,0,4);
+}
+.melike-root .m-card.kg-product:hover { -fx-border-color:#B58327; }
+.melike-root .kg-product .kg-title { -fx-font-family:"Segoe UI"; -fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#42242A; }
+.melike-root .kg-product .m-price { -fx-text-fill:#713B46; -fx-font-size:18px; }
+.melike-root .kg-product .kg-live, .melike-root .kg-product .kg-other {
+    -fx-background-radius:14; -fx-font-size:11px; -fx-font-weight:bold; -fx-padding:4 8;
+    -fx-background-color:#EFDFCF; -fx-text-fill:#542C35;
+}
+.melike-root .kg-product .kg-live { -fx-background-color:#DCEFD8; -fx-text-fill:#215832; }
+.melike-root .m-card.kg-product .button.kg-open {
+    -fx-background-color:#713B46; -fx-text-fill:#FFFFFF; -fx-border-color:transparent;
+    -fx-font-size:14px; -fx-padding:8 12; -fx-alignment:center;
+}
+.melike-root .m-card.kg-product .button.kg-open:hover { -fx-background-color:#542C35; }
+.melike-root .m-card.kg-product .button.kg-open:focused { -fx-border-color:#D4AF37; }
+/* KD_GOLD_END */
+
+
+/* KD_NIGHT_V1 */
+.melike-root .kn-line { -fx-fill:transparent; -fx-stroke:#713B46; -fx-stroke-width:1.8; }
+.melike-root .button.kn-toggle, .melike-root .kn-bar .button.kn-reset {
+    -fx-background-color:transparent; -fx-text-fill:#713B46; -fx-border-color:#915D60;
+    -fx-border-radius:14; -fx-background-radius:14; -fx-padding:9 14; -fx-font-size:14px;
+}
+.melike-root .button.kn-toggle:hover, .melike-root .kn-bar .button.kn-reset:hover { -fx-background-color:#F9E8CF; }
+.melike-root .kn-bar {
+    -fx-background-color:linear-gradient(to right,#F2DABA,#F4E1CB);
+    -fx-background-radius:17; -fx-padding:13 16;
+    -fx-border-color:#DFC296; -fx-border-radius:17;
+}
+.melike-root .kn-bar .text-field, .melike-root .kn-bar .combo-box {
+    -fx-background-color:#FFF1DA; -fx-border-color:#CDAB78; -fx-border-width:1;
+    -fx-background-radius:11; -fx-border-radius:11; -fx-padding:9 13;
+    -fx-font-size:14px; -fx-text-fill:#3C232A; -fx-prompt-text-fill:#775C54;
+}
+.melike-root .kn-bar .combo-box { -fx-padding:0 5; }
+.melike-root .kn-bar .combo-box > .list-cell { -fx-text-fill:#422831; -fx-background-color:transparent; }
+.melike-root .kn-bar .combo-box .arrow { -fx-background-color:#713B46; }
+.melike-root .kn-bar .text-field:focused, .melike-root .kn-bar .combo-box:focused { -fx-border-color:#713B46; }
+.melike-root .kn-bar .button.kn-go { -fx-background-color:#713B46; -fx-font-size:14px; -fx-padding:8 13; }
+.melike-root .kn-bar .button.kn-go:hover { -fx-background-color:#542C35; }
+.melike-root.kn-night, .melike-root.kn-night .scroll-pane, .melike-root.kn-night .scroll-pane > .viewport {
+    -fx-background-color:#211B20;
+}
+.melike-root.kn-night .kd-side, .melike-root.kn-night .kd-side > .viewport, .melike-root.kn-night .m-nav {
+    -fx-background-color:linear-gradient(to bottom,#713B46,#542C35);
+}
+.melike-root.kn-night .label, .melike-root.kn-night .check-box { -fx-text-fill:#F7E8DA; }
+.melike-root.kn-night .m-heading, .melike-root.kn-night .m-section, .melike-root.kn-night .m-nav .m-nav-heading,
+.melike-root.kn-night .m-price, .melike-root.kn-night .m-card.kg-product .m-price,
+.melike-root.kn-night .ks-title,.melike-root.kn-night .ks-product,.melike-root.kn-night .ks-empty-title { -fx-text-fill:#FFE099; }
+.melike-root.kn-night .m-nav .m-brand-line { -fx-text-fill:linear-gradient(to bottom,#FFF2AB,#E6B949 62%,#FFF0A4); }
+.melike-root.kn-night .m-muted,.melike-root.kn-night .ks-message,.melike-root.kn-night .ks-caption,
+.melike-root.kn-night .m-reel-caption,.melike-root.kn-night .m-reel-meta { -fx-text-fill:#DDC9C5; }
+.melike-root.kn-night .m-card,.melike-root.kn-night .m-card.kg-product,.melike-root.kn-night .m-empty,
+.melike-root.kn-night .m-reel-card,.melike-root.kn-night .m-reel-info,.melike-root.kn-night .m-reel-product,
+.melike-root.kn-night .ks-empty,.melike-root.kn-night .ks-offer {
+    -fx-background-color:#34282F; -fx-border-color:#866964;
+}
+.melike-root.kn-night .m-card.kg-product:hover { -fx-border-color:#E2BA76; }
+.melike-root.kn-night .kg-product .kg-title { -fx-text-fill:#FFF4E2; }
+.melike-root.kn-night .m-photo,.melike-root.kn-night .ks-item,.melike-root.kn-night .m-status { -fx-background-color:#433039; -fx-border-color:#70505B; }
+.melike-root.kn-night .m-chip,.melike-root.kn-night .m-reel-duration,.melike-root.kn-night .kg-product .kg-other,
+.melike-root.kn-night .ks-wait { -fx-text-fill:#542C35; }
+.melike-root.kn-night .kg-product .kg-live,.melike-root.kn-night .ks-yes { -fx-text-fill:#235139; }
+.melike-root.kn-night .ks-no { -fx-text-fill:#852F38; }
+.melike-root.kn-night .ks-item .button.ks-link { -fx-text-fill:#FFE099; }
+.melike-root.kn-night .text-field,.melike-root.kn-night .combo-box,.melike-root.kn-night .text-area,
+.melike-root.kn-night .text-area .content,.melike-root.kn-night .date-picker {
+    -fx-background-color:#49343E; -fx-border-color:#987578; -fx-text-fill:#FFF3DE; -fx-prompt-text-fill:#DBC5BE;
+}
+.melike-root.kn-night .combo-box > .list-cell { -fx-text-fill:#FFF3DE; }
+.melike-root.kn-night .combo-box .arrow { -fx-background-color:#F7CE7B; }
+.melike-root.kn-night .kn-bar { -fx-background-color:#3A2832; -fx-border-color:#906968; }
+.melike-root.kn-night .kn-bar .text-field,.melike-root.kn-night .kn-bar .combo-box {
+    -fx-background-color:#583A45; -fx-border-color:#B8956B; -fx-text-fill:#FFF5E6; -fx-prompt-text-fill:#F3DFD5;
+}
+.melike-root.kn-night .kn-bar .combo-box > .list-cell { -fx-text-fill:#FFF4E3; }
+.melike-root.kn-night .kn-bar .text-field:focused,.melike-root.kn-night .kn-bar .combo-box:focused { -fx-border-color:#FFE29D; }
+.melike-root.kn-night .kn-line,.melike-root.kn-night .ks-arrows { -fx-stroke:#F8D27D; }
+.melike-root.kn-night .ks-round { -fx-background-color:#5D3C47; }
+.melike-root.kn-night .button.kn-toggle,.melike-root.kn-night .kn-bar .button.kn-reset {
+    -fx-background-color:transparent; -fx-border-color:#D9B66F; -fx-text-fill:#FFDC8E;
+}
+.melike-root.kn-night .button.kn-toggle:hover,.melike-root.kn-night .kn-bar .button.kn-reset:hover { -fx-background-color:#613947; }
+.melike-root.kn-night .kn-bar .button.kn-go { -fx-background-color:#F6CF76; -fx-text-fill:#3A2025; }
+.melike-root.kn-night .kn-bar .button.kn-go:hover { -fx-background-color:#FFE6AC; }
+/* KD_NIGHT_END */
+
+/* KD_PROFILE_2 */
+.melike-root .m-nav .kp-mini {
+ -fx-background-color:#74404e; -fx-border-color:#b78c74; -fx-border-radius:14; -fx-background-radius:14;
+ -fx-padding:10; -fx-min-height:66; -fx-pref-height:66; -fx-max-height:66; -fx-alignment:center;
+}
+.melike-root .m-nav .kp-mini:hover,.melike-root .m-nav .kp-mini:focused { -fx-background-color:#874957; -fx-border-color:#FFDA8A; }
+.melike-root .kp-face { -fx-background-color:#592a38; -fx-background-radius:100; -fx-border-radius:100; -fx-border-width:2; -fx-border-color:#f9d07c; }
+.melike-root .kp-face .label.kp-initial,.melike-root .kp-mini .label.kp-score,.melike-root .kp-mini .label.kp-arrow { -fx-text-fill:#ffdf96; -fx-font-weight:bold; }
+.melike-root .kp-mini .label.kp-score { -fx-font-size:11px; }
+.melike-root .kp-mini .label.kp-arrow { -fx-font-size:21px; }
+.melike-root .kp-mini .label.kp-who { -fx-text-fill:#fff6e3; -fx-font-size:15px; -fx-font-weight:bold; }
+.melike-root .kp-hero { -fx-background-color:linear-gradient(to bottom right,#743847,#421c2a); -fx-padding:22 28; -fx-spacing:24; -fx-border-color:#ac766c; -fx-border-radius:17; -fx-background-radius:17; }
+.melike-root .kp-hero .label.kp-name { -fx-font-size:26px; -fx-font-weight:bold; -fx-text-fill:#fff2dc; }
+.melike-root .kp-hero .label.kp-value { -fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#ffda87; }
+.melike-root .kp-hero .label.kp-detail { -fx-text-fill:#ffeede; -fx-font-size:14px; }
+.melike-root .kp-hero .button { -fx-background-color:rgba(255,255,255,0.06); -fx-border-color:#d2a589; -fx-border-radius:10; -fx-background-radius:10; -fx-text-fill:#fff2d9; -fx-padding:8 14; }
+.melike-root .kp-hero .button:hover { -fx-background-color:#874957; }
+.melike-root .kp-tile,.melike-root .kp-form {
+ -fx-background-color:#fff6e7; -fx-border-color:#d9b997; -fx-background-radius:14; -fx-border-radius:14; -fx-padding:18; -fx-alignment:center;
+}
+.melike-root .kp-form { -fx-padding:20 24; -fx-alignment:top-left; }
+.melike-root .kp-tile:hover { -fx-background-color:#f8e7ce; }
+.melike-root.kn-night .kp-tile,.melike-root.kn-night .kp-form { -fx-background-color:linear-gradient(to bottom right,#49303a,#2c2128); -fx-border-color:#895762; }
+.melike-root.kn-night .kp-tile:hover { -fx-background-color:#603744; -fx-border-color:#dcaf71; }
+.melike-root .kp-form .label.kp-section,.melike-root .kp-tile .label.kp-count { -fx-text-fill:#6d2c3c; -fx-font-size:21px; -fx-font-weight:bold; }
+.melike-root.kn-night .kp-form .label.kp-section,.melike-root.kn-night .kp-tile .label.kp-count { -fx-text-fill:#ffda89; }
+.melike-root .kp-form .label.kp-caption,.melike-root .kp-tile .label.kp-caption,.melike-root .kp-form .toggle-button.kp-toggle { -fx-font-size:14px; -fx-text-fill:#512333; }
+.melike-root.kn-night .kp-form .label.kp-caption,.melike-root.kn-night .kp-tile .label.kp-caption,.melike-root.kn-night .kp-form .toggle-button.kp-toggle,.melike-root.kn-night .kp-form .label.kp-limit { -fx-text-fill:#fff0d9; }
+.melike-root .kp-form .text-area .content,.melike-root .kp-form .text-area .scroll-pane,.melike-root .kp-form .text-area .viewport { -fx-background-color:transparent; -fx-border-color:transparent; -fx-padding:0; }
+.melike-root .kp-form .toggle-button.kp-toggle { -fx-background-color:transparent; -fx-cursor:hand; -fx-padding:6; }
+.melike-root .kp-toggle .kp-rail { -fx-padding:3; -fx-background-radius:20; -fx-background-color:#87757d; }
+.melike-root .kp-toggle:selected .kp-rail { -fx-background-color:#bd8533; }
+.melike-root .kp-toggle .kp-knob { -fx-background-radius:14; -fx-background-color:#fffbf2; }
+.melike-root .kp-toggle:focused .kp-rail { -fx-effect:dropshadow(gaussian,#efbc66,5,0.3,0,0); }
+.melike-root .kp-form .button.kp-save { -fx-padding:11 23; -fx-background-color:linear-gradient(to bottom,#ffe6a2,#deb05a); -fx-text-fill:#3f1b26; -fx-font-size:15px; }
+.melike-root .kp-form .button.kp-save:hover { -fx-background-color:#ffdc89; }
+
+.melike-root .kp-tile:focused { -fx-border-color:#ca9634; }
+
+/* KD_REELS_STUDIO */
+.melike-root .rv-cinema { -fx-background-color:#20181e; -fx-padding:13 15 16; -fx-background-radius:19; -fx-border-color:#8d6653; -fx-border-radius:19; }
+.melike-root .rv-screen { -fx-background-color:#100d10; -fx-background-radius:12; }
+.melike-root .rv-cinema .label.rv-white { -fx-text-fill:#fff1d9; -fx-font-size:13px; }
+.melike-root .rv-cinema .button { -fx-background-color:#493039; -fx-text-fill:#ffe6ad; -fx-border-color:#835e5c; -fx-border-radius:9; -fx-padding:8 12; }
+.melike-root .rv-cinema .button:hover { -fx-background-color:#6f3847; }
+.melike-root .rv-cinema .slider .track { -fx-background-color:#7c5c64; -fx-pref-height:5; }
+.melike-root .rv-cinema .slider .thumb { -fx-background-color:#f6cc77; -fx-pref-width:14; -fx-pref-height:14; }
+.melike-root .rv-info { -fx-padding:18; -fx-background-color:#fff7e9; -fx-background-radius:19; -fx-border-radius:19; -fx-border-color:#dcbf9c; }
+.melike-root.kn-night .rv-info { -fx-background-color:#31232c; -fx-border-color:#714653; }
+.melike-root .rv-head { -fx-padding:18; -fx-background-radius:13; -fx-background-color:linear-gradient(to bottom right,#773749,#491827); }
+.melike-root .rv-head .label.rv-user { -fx-font-size:19px; -fx-font-weight:bold; -fx-text-fill:#fff2dc; }
+.melike-root .rv-head .label.rv-meta { -fx-font-size:13px; -fx-text-fill:#ffdb94; }
+.melike-root .rv-head .label.rv-copy { -fx-font-size:14px; -fx-text-fill:#fff7ed; }
+.melike-root .label.rv-title,.melike-root .label.rv-small { -fx-font-size:17px; -fx-font-weight:bold; -fx-text-fill:#62283b; }
+.melike-root.kn-night .label.rv-title,.melike-root.kn-night .label.rv-small { -fx-text-fill:#ffda87; }
+.melike-root .rv-info .button.rv-gold { -fx-background-color:#f1cd84; -fx-text-fill:#431626; }
+.melike-root .rv-info .button.rv-gold:hover { -fx-background-color:#ffdf9d; }
+.melike-root .rv-info .button.rv-remove { -fx-background-color:transparent; -fx-border-color:#aa7580; -fx-border-radius:9; -fx-text-fill:#872139; }
+.melike-root.kn-night .rv-info .button.rv-remove { -fx-text-fill:#ffbdd0; }
+.melike-root .rv-info .scroll-pane,.melike-root .rv-info .scroll-pane > .viewport { -fx-background-color:transparent; }
+.melike-root .rv-info .m-card { -fx-padding:12; -fx-effect:null; }
+
+/* KD_ILAN_V1 */
+.melike-root .ix-panel {
+ -fx-background-color:#fffaf4; -fx-background-radius:20; -fx-border-radius:20; -fx-border-color:#e5d4c7;
+ -fx-padding:24; -fx-effect:dropshadow(gaussian,rgba(65,29,39,0.09),17,0.08,0,5);
+}
+.melike-root .ix-panel .label.ix-name { -fx-font-family:"Georgia"; -fx-font-weight:bold; -fx-font-size:34px; -fx-text-fill:#42232c; }
+.melike-root .ix-panel .label.ix-price { -fx-font-weight:bold; -fx-font-size:27px; -fx-text-fill:#73263c; }
+.melike-root .label.ix-strong { -fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#46232c; }
+.melike-root .ix-panel .label.ix-text { -fx-font-size:14px; -fx-text-fill:#493638; }
+.melike-root .ix-panel .label.ix-muted { -fx-font-size:13px; -fx-text-fill:#78605e; }
+.melike-root .ix-panel .label.ix-live,.melike-root .ix-panel .label.ix-tag { -fx-background-color:#f6e8d6; -fx-text-fill:#66333a; -fx-font-weight:bold; -fx-padding:6 14; -fx-background-radius:24; }
+.melike-root .ix-panel .label.ix-live { -fx-background-color:#dcebc9; -fx-text-fill:#304d29; }
+.melike-root .ix-panel .ix-facts { -fx-border-color:#d8b87d transparent #d8b87d transparent; -fx-border-width:1 0 1 0; -fx-padding:14 0; }
+.melike-root .ix-panel .ix-stage { -fx-background-color:linear-gradient(to bottom right,#efe8dd,#e5d5c9); }
+.melike-root .ix-panel .button { -fx-background-radius:11; -fx-border-radius:11; -fx-padding:11 18; -fx-font-size:14px; -fx-text-fill:#fffbf1; -fx-background-color:#67243a; }
+.melike-root .ix-panel .button:hover { -fx-background-color:#843a4d; }
+.melike-root .ix-panel .button.ix-heart { -fx-font-size:21px; -fx-padding:4 12; }
+.melike-root .ix-panel .ix-outline { -fx-background-color:transparent; -fx-border-color:#9b6b70; -fx-background-radius:11; -fx-border-radius:11; -fx-text-fill:#692e3d; -fx-cursor:hand; }
+.melike-root .ix-panel .menu-button.ix-outline { -fx-padding:6; }
+.melike-root .ix-panel .menu-button.ix-outline > .label { -fx-text-fill:#692e3d; -fx-font-weight:bold; }
+.melike-root .ix-panel .ix-outline:hover { -fx-background-color:#f6e6d0; }
+.melike-root .ix-panel .button.ix-overlay,.melike-root .ix-panel .label.ix-number { -fx-background-color:rgba(31,20,22,0.70); -fx-text-fill:white; -fx-background-radius:10; -fx-padding:5 12; -fx-font-size:21px; }
+.melike-root .ix-panel .button.ix-overlay:hover { -fx-background-color:#6a2b40; }
+.melike-root .ix-panel .label.ix-number { -fx-font-size:13px; -fx-padding:6 12; }
+.melike-root.kn-night .ix-panel { -fx-background-color:#31232b; -fx-border-color:#81545e; }
+.melike-root.kn-night .ix-panel .ix-stage { -fx-background-color:#21191f; }
+.melike-root.kn-night .ix-panel .label.ix-name,.melike-root.kn-night .label.ix-strong,.melike-root.kn-night .ix-panel .label.ix-text { -fx-text-fill:#fff0dc; }
+.melike-root.kn-night .ix-panel .label.ix-price { -fx-text-fill:#ffda8b; }
+.melike-root.kn-night .ix-panel .label.ix-muted { -fx-text-fill:#d8c4bc; }
+.melike-root.kn-night .ix-panel .button.ix-outline,.melike-root.kn-night .ix-panel .menu-button.ix-outline > .label { -fx-text-fill:#ffdb8a; }
+.melike-root.kn-night .ix-panel .menu-button.ix-outline .arrow { -fx-background-color:#ffda8b; }
+.melike-root.kn-night .ix-panel .ix-outline:hover { -fx-background-color:#613247; }
+.melike-root.kn-night .ix-panel .menu-item .label { -fx-text-fill:#41222b; }
+.melike-root.kn-night .ix-panel .menu-item:focused .label { -fx-text-fill:white; }

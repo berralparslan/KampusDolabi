@@ -171,3 +171,22 @@ commit, pull request ve merge süreçleri kullanılmıştır.
 
 Üniversite kapsamında geliştirilen eğitim amaçlı
 masaüstü yazılım projesidir.
+## Demo Hesapları
+
+Uygulamanın incelenebilmesi için iki adet demo öğrenci hesabı hazırlanmıştır.
+
+| Kullanıcı Adı | Şifre |
+|---|---|
+| demo_alici | Demo1234! |
+| demo_satici | Demo5678! |
+
+Her iki hesapta da başlangıçta 2000 TL sanal bakiye bulunmaktadır.
+
+### Demo Kurulumu
+
+- Veritabanı kurulumunu tamamlayınız.
+- database/test-data/demo_hesaplar.sql dosyasını çalıştırınız.
+- Sunucuyu ve masaüstü uygulamasını başlatınız.
+- Yukarıdaki hesaplarla giriş yapınız.
+
+Demo hesapları yalnızca yerel test ortamında kullanılmalıdır.

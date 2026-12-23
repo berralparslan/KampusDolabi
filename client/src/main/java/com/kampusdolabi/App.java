@@ -29,11 +29,11 @@ public class App extends Application {
         berra = new BerraEkran();
         melike = new MelikeEkran();
         melike.setTransactionPanel(this::transactions);
-        scene = new Scene(berra.giris(this::route), 1200, 780);
+        scene = new Scene(berra.giris(this::route), 1440, 900);
         stage.setTitle("Kampüs Dolabı");
-        stage.setMinWidth(860);
+        stage.setMinWidth(1100);
         stage.setMaximized(true);
-        stage.setMinHeight(600);
+        stage.setMinHeight(700);
         stage.setScene(scene);
         stage.show();
     }
@@ -81,6 +81,7 @@ public class App extends Application {
     }
 
     private void transactions(String token) {
+        berra.kdCenterNight(scene.getRoot().getStyleClass().contains("kn-night"));
         scene.setRoot(berra.panel(token, () -> catalog(token), false));
     }
 
